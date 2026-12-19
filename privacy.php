@@ -12,60 +12,21 @@ if (session_status() === PHP_SESSION_NONE) {
     <title>Privacy Policy - LovPet 🐾</title>
     
     <!-- Google Fonts & Lucide Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
     
     <!-- Stylesheet -->
     <link rel="stylesheet" href="privacy.css">
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
     <!-- ===== NAVIGATION (Modern LovPet Style) ===== -->
-    <nav class="navbar">
-        <div class="container nav-content">
-            <a href="index.php" class="logo">
-                <div class="logo-icon">
-                    <i data-lucide="paw-print"></i>
-                </div>
-                <span class="logo-text">LovPet</span>
-            </a>
-
-            <ul class="nav-menu">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="about.php">About</a></li>
-                <li><a href="find-pet.php">Buy a Pet</a></li>
-                <li><a href="product.php">Products</a></li>
-                <li><a href="display-notice.php">Lost Pets</a></li>
-                <li><a href="cart.php">Cart</a></li>
-              
-
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <!-- Logged in -->
-                    <li class="welcome-text">Welcome, <?= htmlspecialchars($_SESSION['fullname'] ?? '') ?></li>
-                    <li>
-                        <?php if (($_SESSION['user_type'] ?? '') === 'admin'): ?>
-                            <a href="admin-dashboard.php" class="btn-primary">Admin Dashboard</a>
-                        <?php elseif (($_SESSION['user_type'] ?? '') === 'seller'): ?>
-                            <a href="seller-index.php" class="btn-primary">My Dashboard</a>
-                        <?php elseif (($_SESSION['user_type'] ?? '') === 'buyer'): ?>
-                            <a href="buyer-index.php" class="btn-primary">My Dashboard</a>
-                        <?php endif; ?>
-                    </li>
-                    <li><a href="logout.php" class="btn-secondary">Logout</a></li>
-                <?php else: ?>
-                    <!-- Not logged in -->
-                    <li><a href="login.php" class="btn-primary">Login</a></li>
-                    <li><a href="register.php" class="btn-secondary">Sign Up</a></li>
-                <?php endif; ?>
-            </ul>
-
-            <button class="mobile-menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+    <?php require __DIR__.'/navigation.php'; ?>
 
     <!-- ===== HERO SECTION ===== -->
     <section class="privacy-hero">
@@ -599,15 +560,9 @@ if (session_status() === PHP_SESSION_NONE) {
                         Sri Lanka's most trusted pet platform. Connecting loving pets with caring families since 2020.
                     </p>
                     <div class="social-links">
-                        <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
-                            <i data-lucide="instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/yourprofile" target="_blank" aria-label="Facebook">
-                            <i data-lucide="facebook"></i>
-                        </a>
-                        <a href="#" aria-label="Twitter">
-                            <i data-lucide="twitter"></i>
-                        </a>
+                        
+                        
+                        
                     </div>
                 </div>
                 <div class="footer-column">
@@ -627,7 +582,7 @@ if (session_status() === PHP_SESSION_NONE) {
                         <li><a href="terms.php">Terms of Service</a></li>
                         <li><a href="privacy.php" class="active">Privacy Policy</a></li>
                         <li><a href="cart.php">Cart</a></li>
-                        <li><a href="login.php">Sign Up</a></li>
+                        <li><a href="register.php">Sign Up</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">

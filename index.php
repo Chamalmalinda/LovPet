@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,13 +7,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LovPet - Pet Shop & Care</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  
+  
+  <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
   <!-- Top Bar -->
   <div class="top-bar">
@@ -52,154 +58,40 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 ?>
 
-<nav class="navbar">
-  <div class="container nav-content">
-    <a href="index.php" class="logo">
-      <div class="logo-icon">
-        <i data-lucide="paw-print"></i>
-      </div>
-      <span class="logo-text">LovPet</span>
-    </a>
+<?php require __DIR__.'/navigation.php'; ?>
 
-    <ul class="nav-menu">
-      <li><a href="index.php" class="<?= basename($_SERVER['PHP_SELF']) == 'index.php' ? 'active' : '' ?>">Home</a></li>
-      <li><a href="about.php">About</a></li>
-      <li><a href="find-pet.php">Buy a Pet</a></li>
-      <li><a href="product.php">Products</a></li>
-      <li><a href="display-notice.php">Lost Pets</a></li>
-      <li><a href="cart.php">Cart</a></li>
-
-      <?php if (isset($_SESSION['user_id'])): ?>
-        <!-- Logged in -->
-        <li>Welcome, <?= htmlspecialchars($_SESSION['fullname']) ?></li>
-        <li>
-          <?php if ($_SESSION['user_type'] === 'admin'): ?>
-            <a href="admin-dashboard.php" class="btn-primary">Admin Dashboard</a>
-          <?php elseif ($_SESSION['user_type'] === 'seller'): ?>
-            <a href="seller_dashboard.php" class="btn-primary">My Dashboard</a>
-          <?php elseif ($_SESSION['user_type'] === 'buyer'): ?>
-            <a href="buyer_dashboard.php" class="btn-primary">My Dashboard</a>
-          <?php endif; ?>
-        </li>
-        <li><a href="logout.php" class="btn-secondary">Logout</a></li>
-      <?php else: ?>
-        <!-- Not logged in -->
-        <li><a href="login.php" class="btn-primary">Login</a></li>
-        <li><a href="register.php" class="btn-secondary">Sign Up</a></li>
-      <?php endif; ?>
-    </ul>
-  </div>
-</nav>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-decoration hero-decoration-1"></div>
-    <div class="hero-decoration hero-decoration-2"></div>
-    <div class="container hero-content">
-      <div class="hero-text">
-        <div class="hero-badge">
-          <i data-lucide="sparkles"></i>
-          <span>Trusted by 500+ Families</span>
-        </div>
-        <h1>Find Your Perfect Companion</h1>
-        <p>Connecting loving pets with caring families. Browse our selection of healthy, friendly pets from trusted sellers across Sri Lanka.</p>
-        <div class="hero-buttons">
-          <a href="find-pet.php" class="btn btn-primary">
-            <span>Browse Pets</span>
-            <i data-lucide="arrow-right"></i>
-          </a>
-          <a href="about.php" class="btn btn-secondary">
-            <span>Learn More</span>
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-icon">
-              <i data-lucide="heart"></i>
-            </div>
-            <div class="stat-info">
-              <div class="stat-number">500+</div>
-              <div class="stat-label">Happy Families</div>
-            </div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-icon">
-              <i data-lucide="home"></i>
-            </div>
-            <div class="stat-info">
-              <div class="stat-number">200+</div>
-              <div class="stat-label">Pets Available</div>
-            </div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-icon">
-              <i data-lucide="shield-check"></i>
-            </div>
-            <div class="stat-info">
-              <div class="stat-number">50+</div>
-              <div class="stat-label">Verified Sellers</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-card card-1">
-          <div class="pet-icon pet-icon-dog">
-            <i data-lucide="dog"></i>
-          </div>
-          <div class="card-content">
-            <h3>Dogs</h3>
-            <p>Loyal & Friendly</p>
-          </div>
-          <div class="card-shine"></div>
-        </div>
-        <div class="hero-card card-2">
-          <div class="pet-icon pet-icon-cat">
-            <i data-lucide="cat"></i>
-          </div>
-          <div class="card-content">
-            <h3>Cats</h3>
-            <p>Independent & Loving</p>
-          </div>
-          <div class="card-shine"></div>
-        </div>
-        <div class="hero-card card-3">
-          <div class="pet-icon pet-icon-bird">
-            <i data-lucide="bird"></i>
-          </div>
-          <div class="card-content">
-            <h3>Birds</h3>
-            <p>Colorful & Social</p>
-          </div>
-          <div class="card-shine"></div>
-        </div>
-      </div>
+  <section class="lp-feature">
+    <div class="lp-intro">
+      <span>LovPet &nbsp; / &nbsp; Sri Lanka</span>
+      <h1>Find your new<br><em>best friend.</em></h1>
+      <p>Meet dogs, cats and birds looking for a home. Explore listings and get in touch with sellers across Sri Lanka.</p>
+      <div><a class="lp-action" href="find-pet.php">Browse pets <i data-lucide="arrow-right"></i></a><a href="product.php">Shop supplies</a></div>
     </div>
+    <img src="img/Herodog.jpg" alt="A dog relaxing in the grass at sunset" fetchpriority="high">
   </section>
-
   <!-- Services Section -->
   <section class="services">
     <div class="container">
       <div class="section-header">
         <span class="section-badge">What We Offer</span>
-        <h2>Everything You Need for Your Pet Journey</h2>
-        <p>Comprehensive services to help you find, care for, and connect with your furry friends</p>
+        <h2>How can we help?</h2>
+
       </div>
       <div class="services-grid">
         
-        <div class="service-card">
+        <div class="service-card" data-tone="peach">
           <div class="service-icon">
             <i data-lucide="heart-handshake"></i>
           </div>
           <h3>Pet Adoption</h3>
-          <p>Find your perfect pet from our network of verified sellers and breeders across Sri Lanka.</p>
+          <p>Find adoption centres and learn how to welcome a pet into your home.</p>
           <a href="adoption.php" class="service-link">
-            <span>Explore Pets</span>
+            <span>Explore adoption</span>
             <i data-lucide="arrow-right"></i>
           </a>
         </div>
 
-        <div class="service-card service-card-featured">
+        <div class="service-card" data-tone="blue">
           <div class="featured-badge">
             <i data-lucide="star"></i>
             <span>Popular</span>
@@ -208,19 +100,19 @@ if (session_status() === PHP_SESSION_NONE) {
             <i data-lucide="shopping-bag"></i>
           </div>
           <h3>Pet Products</h3>
-          <p>Quality food, medicine, toys, and accessories to keep your pet healthy and happy.</p>
+          <p>Browse food, toys and everyday supplies for your pet.</p>
           <a href="product.php" class="service-link">
             <span>Shop Now</span>
             <i data-lucide="arrow-right"></i>
           </a>
         </div>
 
-        <div class="service-card">
+        <div class="service-card" data-tone="gold">
           <div class="service-icon">
             <i data-lucide="map-pin"></i>
           </div>
           <h3>Lost Pet Notice</h3>
-          <p>Post or search for lost pets in your community. Help reunite pets with their families.</p>
+          <p>Report a missing pet or check recent notices in your area.</p>
           <a href="display-notice.php" class="service-link">
             <span>View Notices</span>
             <i data-lucide="arrow-right"></i>
@@ -236,7 +128,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <div class="container">
       <div class="section-header">
         <span class="section-badge">Expert Guides</span>
-        <h2>Pet Care Resources</h2>
+        <h2>Caring for your pet</h2>
         <p>Professional tips and advice for caring for your beloved companions</p>
       </div>
       <div class="care-grid">
@@ -302,8 +194,8 @@ if (session_status() === PHP_SESSION_NONE) {
         <div class="cta-icon">
           <i data-lucide="heart"></i>
         </div>
-        <h2>Ready to Find Your New Best Friend?</h2>
-        <p>Browse our selection of healthy, friendly pets waiting for their forever homes.</p>
+        <h2>Meet the pets looking for a home</h2>
+        <p>Check each listing for age, breed, location and seller details.</p>
         <a href="find-pet.php" class="btn btn-primary btn-large">
           <span>Start Your Search</span>
           <i data-lucide="arrow-right"></i>
@@ -326,12 +218,8 @@ if (session_status() === PHP_SESSION_NONE) {
           </div>
           <p class="footer-description">Connecting loving pets with caring families across Sri Lanka since 2020.</p>
           <div class="social-links">
-            <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
-              <i data-lucide="instagram"></i>
-            </a>
-            <a href="https://www.facebook.com/yourprofile" target="_blank" aria-label="Facebook">
-              <i data-lucide="facebook"></i>
-            </a>
+            
+            
           </div>
         </div>
 
@@ -353,7 +241,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <li><a href="terms.php">Terms of Service</a></li>
             <li><a href="privacy.php">Privacy Policy</a></li>
             <li><a href="cart.php">Cart</a></li>
-            <li><a href="login.php">Sign Up</a></li>
+            <li><a href="register.php">Sign Up</a></li>
           </ul>
         </div>
 
@@ -383,6 +271,7 @@ if (session_status() === PHP_SESSION_NONE) {
     // Initialize Lucide icons
     lucide.createIcons();
   </script>
+
 
 </body>
 

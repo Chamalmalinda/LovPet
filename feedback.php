@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <?php
 $conn = new mysqli("localhost", "root", "", "lovpet_db");
 if ($conn->connect_error) {
@@ -14,13 +15,18 @@ $result = $conn->query($sql);
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Feedback - LovPet</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  
+  
   <link rel="stylesheet" href="feedback.css" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
   <!-- Fixed Home Icon -->
   <a href="index.php" class="back-home" aria-label="Back to Home">

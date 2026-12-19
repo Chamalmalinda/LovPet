@@ -52,42 +52,21 @@ $conn->close();
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buyer Dashboard - LovPet</title>
   <link rel="stylesheet" href="buyer-dashboard.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  
+  
+  <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
   <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container nav-content">
-      <div class="logo">
-        <div class="logo-icon">
-          <i data-lucide="paw-print"></i>
-        </div>
-        <span class="logo-text">LovPet</span>
-      </div>
-      <div class="nav-actions">
-        <a href="index.php" class="nav-btn">
-          <i data-lucide="home"></i>
-          <span>Home</span>
-        </a>
-        <a href="cart.php" class="nav-btn cart-btn">
-          <i data-lucide="shopping-cart"></i>
-          <span>Cart</span>
-          <?php if ($cartCount > 0): ?>
-            <span class="cart-badge"><?= $cartCount ?></span>
-          <?php endif; ?>
-        </a>
-        <a href="logout.php" class="nav-btn logout" onclick="return confirm('Are you sure you want to logout?')">
-          <i data-lucide="log-out"></i>
-          <span>Logout</span>
-        </a>
-      </div>
-    </div>
-  </nav>
+  <?php require __DIR__.'/navigation.php'; ?>
 
   <!-- Dashboard Container -->
   <div class="dashboard-wrapper">
@@ -231,7 +210,7 @@ $conn->close();
                 ?>
                   <div class="cart-item">
                     <div class="cart-item-image">
-                      <img src="<?= htmlspecialchars($item['image'] ?? 'img/placeholder.jpg') ?>" alt="<?= htmlspecialchars($item['name'] ?? '') ?>">
+                      <img src="<?= htmlspecialchars($item['image'] ?? 'img/unavailable.svg') ?>" alt="<?= htmlspecialchars($item['name'] ?? '') ?>">
                     </div>
                     <div class="cart-item-details">
                       <h4><?= htmlspecialchars($item['name'] ?? '') ?></h4>
@@ -312,7 +291,7 @@ $conn->close();
                         </span>
                       </td>
                       <td>
-                        <a href="order-details.php?id=<?= $order['id'] ?>" class="view-btn">
+                        <a href="order-success.php?view=details&amp;order_id=<?= $order['id'] ?>" class="view-btn">
                           <i data-lucide="eye"></i>
                           <span>View</span>
                         </a>

@@ -12,13 +12,18 @@ if (session_status() === PHP_SESSION_NONE) {
     <title>Add a Pet - LovPet Seller 🐾</title>
     
     <!-- Google Fonts & Lucide Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
     
     <!-- Page Styles -->
     <link rel="stylesheet" href="addpet.css">
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
     <!-- ===== NAVIGATION (Modern LovPet Style) ===== -->
 <?php
@@ -28,44 +33,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 ?>
 
-<nav class="navbar">
-  <div class="container nav-content">
-    <a href="index.php" class="logo">
-      <div class="logo-icon">
-        <i data-lucide="paw-print"></i>
-      </div>
-      <span class="logo-text">LovPet</span>
-    </a>
-
-    <ul class="nav-menu">
-      <li><a href="index.php">Home</a></li>
-      <li><a href="about.php">About</a></li>
-      <li><a href="find-pet.php">Buy a Pet</a></li>
-      <li><a href="product.php">Products</a></li>
-      <li><a href="display-notice.php" class="<?= basename($_SERVER['PHP_SELF']) == 'display-notice.php' ? 'active' : '' ?>">Lost Pets</a></li>
-      <li><a href="cart.php">Cart</a></li>
-
-      <?php if (isset($_SESSION['user_id'])): ?>
-        <!-- Logged in -->
-        <li>Welcome, <?= htmlspecialchars($_SESSION['fullname']) ?></li>
-        <li>
-          <?php if ($_SESSION['user_type'] === 'admin'): ?>
-            <a href="admin-dashboard.php" class="btn-primary">Admin Dashboard</a>
-          <?php elseif ($_SESSION['user_type'] === 'seller'): ?>
-            <a href="seller_dashboard.php" class="btn-primary">My Dashboard</a>
-          <?php elseif ($_SESSION['user_type'] === 'buyer'): ?>
-            <a href="buyer_dashboard.php" class="btn-primary">My Dashboard</a>
-          <?php endif; ?>
-        </li>
-        <li><a href="logout.php" class="btn-secondary">Logout</a></li>
-      <?php else: ?>
-        <!-- Not logged in -->
-        <li><a href="login.php" class="btn-primary">Login</a></li>
-        <li><a href="register.php" class="btn-secondary">Sign Up</a></li>
-      <?php endif; ?>
-    </ul>
-  </div>
-</nav>
+<?php require __DIR__.'/navigation.php'; ?>
 
     <!-- ===== HERO SECTION ===== -->
     <section class="page-hero">
@@ -87,18 +55,19 @@ if (session_status() === PHP_SESSION_NONE) {
             <div class="pet-form-container">
                 <form class="pet-form" action="save_pet.php" method="POST" enctype="multipart/form-data">
                     
-                    <!-- Image Upload -->
+                    <!-- Multiple Image Upload -->
                     <div class="form-group">
                         <span class="form-label">
                             <i data-lucide="image"></i>
-                            Pet Photograph
+                            Pet Photographs (You can select multiple)
                         </span>
                         <div class="upload-box" id="upload-box">
                             <i data-lucide="cloud-upload" style="width: 40px; height: 40px; color: var(--primary-color); margin-bottom: 12px;"></i>
-                            <p id="upload-text">Drag & drop image here or click to browse</p>
-                            <input type="file" id="imageUpload" name="image" accept="image/*" hidden>
-                            <div id="preview" class="preview-container"></div>
+                            <p id="upload-text">Drag & drop images here or click to browse (multiple allowed)</p>
+                            <input type="file" id="imageUpload" name="images[]" accept="image/*" multiple required>
+                            <div id="preview" class="preview-container preview-grid"></div>
                         </div>
+                        <p class="help-text">You can select multiple images. First image will be used as main display.</p>
                     </div>
 
                     <!-- Pet Details Grid -->
@@ -169,6 +138,24 @@ if (session_status() === PHP_SESSION_NONE) {
                             <input type="text" id="color" name="color" placeholder="e.g., Golden, Black" required>
                         </div>
 
+                        <!-- Vaccinated Field -->
+                        <div class="form-group">
+                            <span class="form-label">
+                                <i data-lucide="syringe"></i>
+                                Vaccinated
+                            </span>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="vaccinated" value="Yes" required>
+                                    <span>Yes</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="vaccinated" value="No">
+                                    <span>No</span>
+                                </label>
+                            </div>
+                        </div>
+
                         <!-- Right Column -->
                         <div class="form-group">
                             <span class="form-label">
@@ -210,7 +197,7 @@ if (session_status() === PHP_SESSION_NONE) {
                     </div>
 
                     <button type="submit" class="submit-btn"
-                        oncontextmenu="alert('You have to agree to pay 20% commission to LovPet.'); return false;">
+                        oncontextmenu="showToast('You have to agree to pay 20% commission to LovPet.'); return false;">
                         <i data-lucide="check-circle"></i>
                         <span>List Pet for Adoption</span>
                     </button>
@@ -234,30 +221,30 @@ if (session_status() === PHP_SESSION_NONE) {
                         Sri Lanka's most trusted pet platform. Find your perfect companion and give them the care they deserve.
                     </p>
                     <div class="social-links">
-                        <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
-                        <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
-                        <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                        
+                        
+                        
                     </div>
                 </div>
 
                 <div class="footer-column">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="seller-index.php">Home</a></li>
-                        <li><a href="seller-about.php">About Us</a></li>
-                        <li><a href="seller-find-pet.php">Find a Pet</a></li>
+                        <li><a href="index.php">Home</a></li>
+                        <li><a href="about.php">About Us</a></li>
+                        <li><a href="find-pet.php">Find a Pet</a></li>
                         <li><a href="addpet.php">Add Pets</a></li>
-                        <li><a href="seller-product.php">Products</a></li>
+                        <li><a href="product.php">Products</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-column">
                     <h4>Support</h4>
                     <ul>
-                        <li><a href="seller-faq.php">FAQs</a></li>
-                        <li><a href="seller-terms.php">Terms of Service</a></li>
-                        <li><a href="seller-privacy.php">Privacy Policy</a></li>
-                        <li><a href="seller-cart.php">Cart</a></li>
+                        <li><a href="faq.php">FAQs</a></li>
+                        <li><a href="terms.php">Terms of Service</a></li>
+                        <li><a href="privacy.php">Privacy Policy</a></li>
+                        <li><a href="cart.php">Cart</a></li>
                     </ul>
                 </div>
 
@@ -291,7 +278,7 @@ if (session_status() === PHP_SESSION_NONE) {
         // Initialize Lucide icons
         lucide.createIcons();
 
-        // ----- Image Upload & Preview -----
+        // ----- Multiple Image Upload & Preview -----
         const uploadBox = document.getElementById('upload-box');
         const imageInput = document.getElementById('imageUpload');
         const preview = document.getElementById('preview');
@@ -312,27 +299,35 @@ if (session_status() === PHP_SESSION_NONE) {
             e.preventDefault();
             uploadBox.classList.remove('dragover');
             imageInput.files = e.dataTransfer.files;
-            previewImage(imageInput.files[0]);
+            previewImages(imageInput.files);
         });
 
         imageInput.addEventListener('change', () => {
-            if (imageInput.files && imageInput.files[0]) {
-                previewImage(imageInput.files[0]);
+            if (imageInput.files && imageInput.files.length > 0) {
+                previewImages(imageInput.files);
             }
         });
 
-        function previewImage(file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                preview.innerHTML = '';
-                preview.style.display = 'block';
-                const img = document.createElement('img');
-                img.src = e.target.result;
-                img.alt = 'Pet Preview';
-                preview.appendChild(img);
-                uploadText.style.display = 'none';
-            };
-            reader.readAsDataURL(file);
+        function previewImages(files) {
+            preview.innerHTML = '';
+            preview.style.display = 'grid';
+            uploadText.style.display = 'none';
+
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgContainer = document.createElement('div');
+                    imgContainer.className = 'preview-item';
+                    
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = 'Pet Preview';
+                    
+                    imgContainer.appendChild(img);
+                    preview.appendChild(imgContainer);
+                };
+                reader.readAsDataURL(file);
+            });
         }
 
         // ----- Mobile Menu Toggle -----

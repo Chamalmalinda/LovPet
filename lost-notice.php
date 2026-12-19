@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,39 +7,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Report Lost Pet - LovPet</title>
   <link rel="stylesheet" href="lost-notice.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  
+  
+  <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
   <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container nav-content">
-      <div class="logo">
-        <div class="logo-icon">
-          <i data-lucide="paw-print"></i>
-        </div>
-        <span class="logo-text">LovPet</span>
-      </div>
-      <ul class="nav-menu">
-        <li><a href="index.php">Home</a></li>
-        <li><a href="about.php">About</a></li>
-        <li><a href="find-pet.php">Buy a Pet</a></li>
-        <li><a href="product.php">Products</a></li>
-        <li><a href="display-notice.php" class="active">Lost Pets</a></li>
-        <li><a href="cart.php">Cart</a></li>
-        
-      </ul>
-      <button class="mobile-menu-toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
+  <?php require __DIR__.'/navigation.php'; ?>
 
   <!-- Hero Section -->
   <section class="page-hero">
@@ -151,12 +134,8 @@
           </div>
           <p class="footer-description">Connecting loving pets with caring families across Sri Lanka since 2020.</p>
           <div class="social-links">
-            <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
-              <i data-lucide="instagram"></i>
-            </a>
-            <a href="https://www.facebook.com/yourprofile" target="_blank" aria-label="Facebook">
-              <i data-lucide="facebook"></i>
-            </a>
+            
+            
           </div>
         </div>
 
@@ -178,7 +157,7 @@
             <li><a href="terms.php">Terms of Service</a></li>
             <li><a href="privacy.php">Privacy Policy</a></li>
             <li><a href="cart.php">Cart</a></li>
-            <li><a href="login.php">Sign Up</a></li>
+            <li><a href="register.php">Sign Up</a></li>
           </ul>
         </div>
 
@@ -252,6 +231,7 @@
 
     setTimeout(() => lucide.createIcons(), 500);
   </script>
+
 
 </body>
 </html>

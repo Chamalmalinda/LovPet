@@ -17,143 +17,35 @@ if (session_status() === PHP_SESSION_NONE) {
     <link rel="stylesheet" href="bird-care.css">
     
     <!-- Google Fonts & Lucide Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
     <!-- ===== NAVIGATION (Dynamic, same as homepage, NO TOP BAR) ===== -->
-    <nav class="navbar">
-        <div class="container nav-content">
-            <a href="index.php" class="logo">
-                <div class="logo-icon">
-                    <i data-lucide="paw-print"></i>
-                </div>
-                <span class="logo-text">LovPet</span>
-            </a>
-
-            <ul class="nav-menu">
-                <li><a href="index.php" class="<?= basename($_SERVER['PHP_SELF']) == 'index.php' ? 'active' : '' ?>">Home</a></li>
-                <li><a href="about.php">About</a></li>
-                <li><a href="find-pet.php">Buy a Pet</a></li>
-                <li><a href="product.php">Products</a></li>
-                <li><a href="display-notice.php">Lost Pets</a></li>
-                <li><a href="cart.php">Cart</a></li>
-                
-
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <!-- Logged in -->
-                    <li>Welcome, <?= htmlspecialchars($_SESSION['fullname']) ?></li>
-                    <li>
-                        <?php if ($_SESSION['user_type'] === 'admin'): ?>
-                            <a href="admin-dashboard.php" class="btn-primary">Admin Dashboard</a>
-                        <?php elseif ($_SESSION['user_type'] === 'seller'): ?>
-                            <a href="seller_dashboard.php" class="btn-primary">My Dashboard</a>
-                        <?php elseif ($_SESSION['user_type'] === 'buyer'): ?>
-                            <a href="buyer_dashboard.php" class="btn-primary">My Dashboard</a>
-                        <?php endif; ?>
-                    </li>
-                    <li><a href="logout.php" class="btn-secondary">Logout</a></li>
-                <?php else: ?>
-                    <!-- Not logged in -->
-                    <li><a href="login.php" class="btn-primary">Login</a></li>
-                    <li><a href="register.php" class="btn-secondary">Sign Up</a></li>
-                <?php endif; ?>
-            </ul>
-        </div>
-    </nav>
+    <?php require __DIR__.'/navigation.php'; ?>
 
     <!-- ===== HERO SECTION (Bird Care specific) ===== -->
-    <section class="hero bird-care-hero">
-        <div class="hero-decoration hero-decoration-1"></div>
-        <div class="hero-decoration hero-decoration-2"></div>
-        <div class="container hero-content">
-            <div class="hero-text">
-                <div class="hero-badge">
-                    <i data-lucide="sparkles"></i>
-                    <span>Complete Bird Care Guide</span>
-                </div>
-                <h1>Everything Your <span style="color: var(--primary-color);">Feathered Friend</span> Needs</h1>
-                <p>From popular breeds to essential care tips — nutrition, housing, grooming, and health. Give your bird the love they deserve.</p>
-                <div class="hero-buttons">
-                    <a href="#breeds" class="btn btn-primary">
-                        <span>Explore Breeds</span>
-                        <i data-lucide="arrow-right"></i>
-                    </a>
-                    <a href="#tips" class="btn btn-secondary">
-                        <span>Care Tips</span>
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-icon">
-                            <i data-lucide="bird"></i>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-number">50+</div>
-                            <div class="stat-label">Breeds</div>
-                        </div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">
-                            <i data-lucide="check-circle"></i>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-number">80+</div>
-                            <div class="stat-label">Care Tips</div>
-                        </div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">
-                            <i data-lucide="users"></i>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-number">2k+</div>
-                            <div class="stat-label">Happy Birds</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="hero-card card-1">
-                    <div class="pet-icon pet-icon-bird1">
-                        <i data-lucide="bird"></i>
-                    </div>
-                    <div class="card-content">
-                        <h3>Parrot</h3>
-                        <p>Smart & Chatty</p>
-                    </div>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="hero-card card-2">
-                    <div class="pet-icon pet-icon-bird2">
-                        <i data-lucide="bird"></i>
-                    </div>
-                    <div class="card-content">
-                        <h3>Canary</h3>
-                        <p>Sweet Singer</p>
-                    </div>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="hero-card card-3">
-                    <div class="pet-icon pet-icon-bird3">
-                        <i data-lucide="bird"></i>
-                    </div>
-                    <div class="card-content">
-                        <h3>Budgie</h3>
-                        <p>Playful & Colorful</p>
-                    </div>
-                    <div class="card-shine"></div>
-                </div>
-            </div>
+    <section class="lp-feature lp-guide">
+        <div class="lp-intro">
+            <span>LovPet &nbsp; / &nbsp; Care guides</span>
+            <h1>Bird care</h1>
+            <p>Compare popular pet birds and learn how to plan their diet, housing and daily care.</p>
+            <div><a href="#breeds" class="lp-action">Explore breeds <i data-lucide="arrow-down"></i></a><a href="#tips">Care tips</a></div>
         </div>
+        <img src="img/29.jpg" alt="A scarlet macaw in flight">
     </section>
 
     <!-- ===== POPULAR BIRD BREEDS SECTION ===== -->
     <section id="breeds" class="breeds-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">🦜 Popular Breeds</span>
+                <span class="section-badge">Popular Breeds</span>
                 <h2>Find Your Feathered Companion</h2>
                 <p>Each breed has unique traits. Learn about their personality, care needs, and more.</p>
             </div>
@@ -174,7 +66,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="mic"></i> Mimicry: Excellent</span>
                         </div>
                         <p>Intelligent, social, and long-lived. Parrots need daily interaction and mental stimulation. Provide plenty of toys and out-of-cage time.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Canary -->
@@ -193,7 +85,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="music"></i> Singing: Excellent</span>
                         </div>
                         <p>Small, lively, and melodic. Canaries are easy to care for and enjoy a spacious cage with perches. Males are famous for their beautiful songs.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Budgie (Parakeet) -->
@@ -212,13 +104,13 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Trainability: High</span>
                         </div>
                         <p>Playful, affectionate, and easy to tame. Budgies thrive in pairs or groups. Provide a varied diet and plenty of toys to keep them happy.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Cockatiel -->
                 <div class="breed-card">
                     <div class="breed-image">
-                        <img src="img/cockatiel.jpg" alt="Cockatiel">
+                        <img src="img/Cockatiel.jpg" alt="Cockatiel">
                         <div class="breed-overlay">
                             <span class="breed-tag">Whistler</span>
                         </div>
@@ -231,13 +123,13 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="mic"></i> Mimicry: Good</span>
                         </div>
                         <p>Gentle, crest-headed birds that love head scratches. Cockatiels are great for families and can learn to whistle tunes.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Lovebird -->
                 <div class="breed-card">
                     <div class="breed-image">
-                        <img src="img/lovebird.jpg" alt="Lovebird">
+                        <img src="img/Lovebird.jpg" alt="Lovebird">
                         <div class="breed-overlay">
                             <span class="breed-tag">Affectionate</span>
                         </div>
@@ -250,7 +142,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="heart"></i> Bonding: Strong</span>
                         </div>
                         <p>Small parrots that form deep bonds. Lovebirds need a companion (human or bird) and plenty of toys. They are active and curious.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
             </div>
@@ -261,7 +153,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <section id="tips" class="tips-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">❤️ Essential Care</span>
+                <span class="section-badge">Essential Care</span>
                 <h2>How to Keep Your Bird Happy & Healthy</h2>
                 <p>Simple daily habits that make a big difference.</p>
             </div>
@@ -326,7 +218,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <section class="essentials-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">🛍️ Shop Essentials</span>
+                <span class="section-badge">Shop Essentials</span>
                 <h2>Everything Your Bird Needs</h2>
                 <p>Food, cages, toys, health supplies — we've got it covered.</p>
             </div>
@@ -349,7 +241,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 </div>
                 <div class="essential-card">
                     <div class="essential-icon">
-                        <i data-lucide="toy"></i>
+                        <i data-lucide="puzzle"></i>
                     </div>
                     <h3>Toys & Enrichment</h3>
                     <p>Chew toys, swings, bells, and foraging toys.</p>
@@ -399,12 +291,8 @@ if (session_status() === PHP_SESSION_NONE) {
                     </div>
                     <p class="footer-description">Connecting loving pets with caring families across Sri Lanka since 2020.</p>
                     <div class="social-links">
-                        <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
-                            <i data-lucide="instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/yourprofile" target="_blank" aria-label="Facebook">
-                            <i data-lucide="facebook"></i>
-                        </a>
+                        
+                        
                     </div>
                 </div>
                 <div class="footer-column">
@@ -424,7 +312,7 @@ if (session_status() === PHP_SESSION_NONE) {
                         <li><a href="terms.php">Terms of Service</a></li>
                         <li><a href="privacy.php">Privacy Policy</a></li>
                         <li><a href="cart.php">Cart</a></li>
-                        <li><a href="login.php">Sign Up</a></li>
+                        <li><a href="register.php">Sign Up</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
@@ -451,5 +339,6 @@ if (session_status() === PHP_SESSION_NONE) {
     <script>
         lucide.createIcons();
     </script>
+<a class="lp-credit" href="Credits.txt">Photo credits</a>
 </body>
 </html>

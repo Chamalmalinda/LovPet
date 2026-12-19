@@ -9,7 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 $orderId = isset($_GET['order_id']) ? intval($_GET['order_id']) : 0;
 
 if ($orderId === 0) {
-    header("Location: buyer-index.php");
+    header("Location: index.php");
     exit();
 }
 
@@ -23,10 +23,11 @@ $orderQuery = $conn->query("SELECT * FROM orders WHERE id = $orderId AND user_id
 $order = $orderQuery->fetch_assoc();
 
 if (!$order) {
-    header("Location: buyer-index.php");
+    header("Location: index.php");
     exit();
 }
 
+$details = ($_GET['view'] ?? '') === 'details';
 $conn->close();
 ?>
 
@@ -37,22 +38,27 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Successful - LovPet</title>
     <link rel="stylesheet" href="order-success.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
     <div class="success-container">
         <div class="success-icon">
-            <i data-lucide="check"></i>
+            <i data-lucide="<?= $details ? 'receipt' : 'check' ?>"></i>
         </div>
         
-        <h1>Order Placed Successfully!</h1>
+        <h1><?= $details ? 'Order details' : 'Order placed successfully' ?></h1>
         
         <div class="order-number">
             Order #<?= $orderId ?>
         </div>
         
-        <p>Thank you for your order! We've received your request and will process it shortly. You'll receive updates on your contact number.</p>
+        <?php if (!$details): ?><p>Thank you for your order! We've received your request and will process it shortly. You'll receive updates on your contact number.</p><?php endif ?>
         
         <div class="order-details">
             <div class="detail-row">

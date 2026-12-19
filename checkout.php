@@ -98,24 +98,16 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - LovPet</title>
     <link rel="stylesheet" href="checkout.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container nav-content">
-            <div class="logo">
-                <div class="logo-icon">
-                    <i data-lucide="paw-print"></i>
-                </div>
-                <span class="logo-text">LovPet</span>
-            </div>
-            <a href="cart.php" class="back-btn">
-                <i data-lucide="arrow-left"></i>
-                <span>Back to Cart</span>
-            </a>
-        </div>
-    </nav>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
+    <?php require __DIR__.'/navigation.php'; ?>
 
     <div class="checkout-wrapper">
         <div class="container">
@@ -193,7 +185,7 @@ $conn->close();
                         <div class="summary-items">
                             <?php foreach (($_SESSION['cart'] ?? []) as $item): ?>
                                 <div class="summary-item">
-                                    <img src="<?= htmlspecialchars($item['image'] ?? 'img/placeholder.jpg') ?>" alt="<?= htmlspecialchars($item['name'] ?? '') ?>">
+                                    <img src="<?= htmlspecialchars($item['image'] ?? 'img/unavailable.svg') ?>" alt="<?= htmlspecialchars($item['name'] ?? '') ?>">
                                     <div class="summary-item-details">
                                         <h4><?= htmlspecialchars($item['name'] ?? '') ?></h4>
                                         <p><?= htmlspecialchars($item['breed'] ?? $item['brand'] ?? '') ?></p>

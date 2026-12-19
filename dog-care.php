@@ -17,145 +17,37 @@ if (session_status() === PHP_SESSION_NONE) {
     <link rel="stylesheet" href="dog-care.css">
     
     <!-- Google Fonts & Lucide Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
 
     <!-- ===== NAVIGATION (Dynamic, same as homepage) ===== -->
-    <nav class="navbar">
-        <div class="container nav-content">
-            <a href="index.php" class="logo">
-                <div class="logo-icon">
-                    <i data-lucide="paw-print"></i>
-                </div>
-                <span class="logo-text">LovPet</span>
-            </a>
-
-            <ul class="nav-menu">
-                <li><a href="index.php" class="<?= basename($_SERVER['PHP_SELF']) == 'index.php' ? 'active' : '' ?>">Home</a></li>
-                <li><a href="about.php">About</a></li>
-                <li><a href="find-pet.php">Buy a Pet</a></li>
-                <li><a href="product.php">Products</a></li>
-                <li><a href="display-notice.php">Lost Pets</a></li>
-                <li><a href="cart.php">Cart</a></li>
-
-
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <!-- Logged in -->
-                    <li>Welcome, <?= htmlspecialchars($_SESSION['fullname']) ?></li>
-                    <li>
-                        <?php if ($_SESSION['user_type'] === 'admin'): ?>
-                            <a href="admin-dashboard.php" class="btn-primary">Admin Dashboard</a>
-                        <?php elseif ($_SESSION['user_type'] === 'seller'): ?>
-                            <a href="seller_dashboard.php" class="btn-primary">My Dashboard</a>
-                        <?php elseif ($_SESSION['user_type'] === 'buyer'): ?>
-                            <a href="buyer_dashboard.php" class="btn-primary">My Dashboard</a>
-                        <?php endif; ?>
-                    </li>
-                    <li><a href="logout.php" class="btn-secondary">Logout</a></li>
-                <?php else: ?>
-                    <!-- Not logged in -->
-                    <li><a href="login.php" class="btn-primary">Login</a></li>
-                    <li><a href="register.php" class="btn-secondary">Sign Up</a></li>
-                <?php endif; ?>
-            </ul>
-        </div>
-    </nav>
+    <?php require __DIR__.'/navigation.php'; ?>
 
     <!-- ===== HERO SECTION (Dog Care specific) ===== -->
-    <section class="hero dog-care-hero">
-        <div class="hero-decoration hero-decoration-1"></div>
-        <div class="hero-decoration hero-decoration-2"></div>
-        <div class="container hero-content">
-            <div class="hero-text">
-                <div class="hero-badge">
-                    <i data-lucide="sparkles"></i>
-                    <span>Complete Dog Care Guide</span>
-                </div>
-                <h1>Everything Your <span style="color: var(--primary-color);">Furry Friend</span> Needs</h1>
-                <p>From popular breeds to essential care tips — feeding, grooming, training, and health. Give your dog the love they deserve.</p>
-                <div class="hero-buttons">
-                    <a href="#breeds" class="btn btn-primary">
-                        <span>Explore Breeds</span>
-                        <i data-lucide="arrow-right"></i>
-                    </a>
-                    <a href="#tips" class="btn btn-secondary">
-                        <span>Care Tips</span>
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-icon">
-                            <i data-lucide="dog"></i>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-number">450+</div>
-                            <div class="stat-label">Breeds</div>
-                        </div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">
-                            <i data-lucide="check-circle"></i>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-number">100+</div>
-                            <div class="stat-label">Care Tips</div>
-                        </div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">
-                            <i data-lucide="users"></i>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-number">5k+</div>
-                            <div class="stat-label">Happy Dogs</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="hero-card card-1">
-                    <div class="pet-icon pet-icon-dog">
-                        <i data-lucide="dog"></i>
-                    </div>
-                    <div class="card-content">
-                        <h3>Labrador</h3>
-                        <p>Friendly & Energetic</p>
-                    </div>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="hero-card card-2">
-                    <div class="pet-icon pet-icon-cat">
-                        <i data-lucide="dog"></i>
-                    </div>
-                    <div class="card-content">
-                        <h3>Golden Retriever</h3>
-                        <p>Gentle & Smart</p>
-                    </div>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="hero-card card-3">
-                    <div class="pet-icon pet-icon-bird">
-                        <i data-lucide="dog"></i>
-                    </div>
-                    <div class="card-content">
-                        <h3>German Shepherd</h3>
-                        <p>Loyal & Protective</p>
-                    </div>
-                    <div class="card-shine"></div>
-                </div>
-            </div>
+    <section class="lp-feature lp-guide">
+        <div class="lp-intro">
+            <span>LovPet &nbsp; / &nbsp; Care guides</span>
+            <h1>Dog care</h1>
+            <p>Explore common breeds and learn how to plan meals, walks, grooming and training.</p>
+            <div><a href="#breeds" class="lp-action">Explore breeds <i data-lucide="arrow-down"></i></a><a href="#tips">Care tips</a></div>
         </div>
+        <img src="img/doggyyy.jpeg" alt="Two dogs running through a park">
     </section>
 
     <!-- ===== POPULAR DOG BREEDS SECTION ===== -->
     <section id="breeds" class="breeds-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">🐕 Popular Breeds</span>
-                <h2>Find Your Perfect Match</h2>
+                <span class="section-badge">Popular Breeds</span>
+                <h2>Compare breeds</h2>
                 <p>Each breed has unique traits. Learn about their personality, care needs, and more.</p>
             </div>
             <div class="breeds-grid">
@@ -175,7 +67,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Trainability: Excellent</span>
                         </div>
                         <p>Friendly, active, and outgoing. Labs are wonderful family companions and excel in service roles. Daily exercise and regular brushing keep them happy.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Golden Retriever -->
@@ -194,7 +86,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Trainability: Excellent</span>
                         </div>
                         <p>Intelligent, gentle, and devoted. Goldens are ideal for families with children. Their thick coat needs brushing 2-3 times a week.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Poodle -->
@@ -213,7 +105,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Trainability: Excellent</span>
                         </div>
                         <p>Exceptionally smart and elegant. Poodles are easy to train and shed very little. Regular professional grooming is a must.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- German Shepherd -->
@@ -232,7 +124,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Trainability: Excellent</span>
                         </div>
                         <p>Confident, courageous, and smart. German Shepherds thrive on having a job. Early socialization and consistent training are key.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Boxer -->
@@ -251,7 +143,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Trainability: Good</span>
                         </div>
                         <p>Fun-loving, patient, and protective. Boxers bond deeply with families and need plenty of exercise. Their short coat is easy to maintain.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
             </div>
@@ -262,7 +154,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <section id="tips" class="tips-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">❤️ Essential Care</span>
+                <span class="section-badge">Essential Care</span>
                 <h2>How to Keep Your Dog Happy & Healthy</h2>
                 <p>Simple daily habits that make a big difference.</p>
             </div>
@@ -296,7 +188,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <!-- Training -->
                 <div class="tip-card">
                     <div class="tip-icon-wrapper">
-                        <i data-lucide="gamepad-2"></i>
+                        <i data-lucide="footprints"></i>
                     </div>
                     <h3>Training & Behavior</h3>
                     <ul class="tip-list">
@@ -327,7 +219,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <section class="essentials-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">🛍️ Shop Essentials</span>
+                <span class="section-badge">Shop Essentials</span>
                 <h2>Everything Your Dog Needs</h2>
                 <p>Food, medicine, accessories — we've got it covered.</p>
             </div>
@@ -350,7 +242,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 </div>
                 <div class="essential-card">
                     <div class="essential-icon">
-                        <i data-lucide="toy"></i>
+                        <i data-lucide="puzzle"></i>
                     </div>
                     <h3>Collars & Leashes</h3>
                     <p>Durable, stylish, and reflective options.</p>
@@ -400,12 +292,8 @@ if (session_status() === PHP_SESSION_NONE) {
                     </div>
                     <p class="footer-description">Connecting loving pets with caring families across Sri Lanka since 2020.</p>
                     <div class="social-links">
-                        <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
-                            <i data-lucide="instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/yourprofile" target="_blank" aria-label="Facebook">
-                            <i data-lucide="facebook"></i>
-                        </a>
+                        
+                        
                     </div>
                 </div>
                 <div class="footer-column">
@@ -425,7 +313,7 @@ if (session_status() === PHP_SESSION_NONE) {
                         <li><a href="terms.php">Terms of Service</a></li>
                         <li><a href="privacy.php">Privacy Policy</a></li>
                         <li><a href="cart.php">Cart</a></li>
-                        <li><a href="login.php">Sign Up</a></li>
+                        <li><a href="register.php">Sign Up</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">

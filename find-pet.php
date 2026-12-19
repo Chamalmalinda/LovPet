@@ -11,62 +11,23 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Find a Pet - LovPet</title>
     <link rel="stylesheet" href="find-pet.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    
+    
+    <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
-    <!-- Navigation -->
-    <?php
-    // Start session if not already (safe)
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-    ?>
+    <!-- Navigation (same as before) -->
+    <?php require __DIR__.'/navigation.php'; ?>
 
-    <nav class="navbar">
-        <div class="container nav-content">
-            <a href="index.php" class="logo">
-                <div class="logo-icon">
-                    <i data-lucide="paw-print"></i>
-                </div>
-                <span class="logo-text">LovPet</span>
-            </a>
-
-            <ul class="nav-menu">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="about.php">About</a></li>
-                <li><a href="find-pet.php" class="<?= basename($_SERVER['PHP_SELF']) == 'find-pet.php' ? 'active' : '' ?>">Buy a Pet</a></li>
-                <li><a href="product.php">Products</a></li>
-                <li><a href="display-notice.php">Lost Pets</a></li>
-                <li><a href="cart.php">Cart</a></li>
-
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <!-- Logged in -->
-                    <li>Welcome, <?= htmlspecialchars($_SESSION['fullname']) ?></li>
-                    <li>
-                        <?php if ($_SESSION['user_type'] === 'admin'): ?>
-                            <a href="admin-dashboard.php" class="btn-primary">Admin Dashboard</a>
-                        <?php elseif ($_SESSION['user_type'] === 'seller'): ?>
-                            <a href="seller_dashboard.php" class="btn-primary">My Dashboard</a>
-                        <?php elseif ($_SESSION['user_type'] === 'buyer'): ?>
-                            <a href="buyer_dashboard.php" class="btn-primary">My Dashboard</a>
-                        <?php endif; ?>
-                    </li>
-                    <li><a href="logout.php" class="btn-secondary">Logout</a></li>
-                <?php else: ?>
-                    <!-- Not logged in -->
-                    <li><a href="login.php" class="btn-primary">Login</a></li>
-                    <li><a href="register.php" class="btn-secondary">Sign Up</a></li>
-                <?php endif; ?>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
+    <!-- Hero Section (unchanged) -->
     <section class="page-hero">
         <div class="hero-decoration hero-decoration-1"></div>
         <div class="hero-decoration hero-decoration-2"></div>
@@ -82,18 +43,14 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
         </div>
     </section>
 
-    <!-- Filter and Search Section -->
+    <!-- Filter and Search Section (unchanged) -->
     <section class="filter-section-wrapper">
         <div class="container">
             <div class="filter-search-container">
-
-                <!-- Search Bar -->
                 <div class="search-box">
                     <i data-lucide="search"></i>
                     <input type="text" id="searchInput" placeholder="Search by name or breed..." />
                 </div>
-
-                <!-- Category Filter -->
                 <div class="category-filter">
                     <div class="filter-label">
                         <i data-lucide="filter"></i>
@@ -108,13 +65,10 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
                         <option value="others">Others</option>
                     </select>
                 </div>
-
-                <!-- Results Count -->
                 <div class="results-count">
                     <i data-lucide="list"></i>
                     <span id="resultsCount">0 pets found</span>
                 </div>
-
             </div>
         </div>
     </section>
@@ -192,10 +146,10 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
                                         <i data-lucide="shopping-cart"></i>
                                         <span>Add to Cart</span>
                                     </button>
-                                    <button class="view-details-btn" onclick="openModal(this)">
+                                    <a href="petoverview.php?id=' . $petId . '" class="view-details-btn">
                                         <i data-lucide="eye"></i>
                                         <span>Details</span>
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -217,85 +171,10 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
         </div>
     </section>
 
-    <!-- Modal -->
-    <div class="modal" id="petModal">
-        <div class="modal-overlay" id="modalOverlay"></div>
-        <div class="modal-content">
-            <button class="modal-close" id="closeModal">
-                <i data-lucide="x"></i>
-            </button>
-
-            <div class="modal-image-section">
-                <img id="modalImage" src="" alt="Pet Image" />
-            </div>
-
-            <div class="modal-details">
-                <div class="modal-header">
-                    <h2 id="modalName"></h2>
-                    <div class="modal-price">
-                        <span class="price-label">Price</span>
-                        <span class="price-value">LKR <span id="modalPrice"></span></span>
-                    </div>
-                </div>
-
-                <div class="modal-info-grid">
-                    <div class="modal-info-item">
-                        <i data-lucide="info"></i>
-                        <div>
-                            <span class="info-label">Breed</span>
-                            <span class="info-value" id="modalBreed"></span>
-                        </div>
-                    </div>
-                    <div class="modal-info-item">
-                        <i data-lucide="user"></i>
-                        <div>
-                            <span class="info-label">Gender</span>
-                            <span class="info-value" id="modalGender"></span>
-                        </div>
-                    </div>
-                    <div class="modal-info-item">
-                        <i data-lucide="calendar"></i>
-                        <div>
-                            <span class="info-label">Age</span>
-                            <span class="info-value" id="modalAge"></span>
-                        </div>
-                    </div>
-                    <div class="modal-info-item">
-                        <i data-lucide="map-pin"></i>
-                        <div>
-                            <span class="info-label">Location</span>
-                            <span class="info-value" id="modalLocation"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-description">
-                    <h4>
-                        <i data-lucide="file-text"></i>
-                        <span>Description</span>
-                    </h4>
-                    <p id="modalDescription"></p>
-                </div>
-
-                <!-- Modal Buttons -->
-                <div class="modal-actions">
-                    <button class="modal-buy-now-btn" onclick="handleModalBuyNow()">
-                        <i data-lucide="zap"></i>
-                        <span>Buy Now</span>
-                    </button>
-                    <button class="modal-add-to-cart-btn" onclick="handleModalAddToCart()">
-                        <i data-lucide="shopping-cart"></i>
-                        <span>Add to Cart</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Container -->
+    <!-- Toast Container (unchanged) -->
     <div id="toastContainer" class="toast-container"></div>
 
-    <!-- Footer -->
+    <!-- Footer (unchanged) -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -309,11 +188,11 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
                     </div>
                     <p class="footer-description">Connecting loving pets with caring families across Sri Lanka since 2020.</p>
                     <div class="social-links">
-                        <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
-                            <i data-lucide="instagram"></i>
+                        <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                         </a>
-                        <a href="https://www.facebook.com/yourprofile" target="_blank" aria-label="Facebook">
-                            <i data-lucide="facebook"></i>
+                        <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                         </a>
                     </div>
                 </div>
@@ -336,7 +215,7 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
                         <li><a href="terms.php">Terms of Service</a></li>
                         <li><a href="privacy.php">Privacy Policy</a></li>
                         <li><a href="cart.php">Cart</a></li>
-                        <li><a href="login.php">Sign Up</a></li>
+                        <li><a href="register.php">Sign Up</a></li>
                     </ul>
                 </div>
 
@@ -369,50 +248,6 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
         // Initialize Lucide icons
         lucide.createIcons();
 
-        // ========== MODAL FUNCTIONS ==========
-        function openModal(button) {
-            // Get the parent pet-card
-            const petCard = button.closest('.pet-card');
-
-            // Extract data attributes
-            document.getElementById('modalName').textContent = petCard.dataset.name;
-            document.getElementById('modalBreed').textContent = petCard.dataset.breed;
-            document.getElementById('modalGender').textContent = petCard.dataset.gender;
-            document.getElementById('modalAge').textContent = petCard.dataset.age;
-            document.getElementById('modalLocation').textContent = petCard.dataset.location;
-            document.getElementById('modalPrice').textContent = parseFloat(petCard.dataset.price).toLocaleString();
-            document.getElementById('modalDescription').textContent = petCard.dataset.description;
-            document.getElementById('modalImage').src = petCard.dataset.image;
-
-            // Store current pet data in modal dataset for buttons
-            document.getElementById('petModal').dataset.petId = petCard.dataset.petId;
-            document.getElementById('petModal').dataset.name = petCard.dataset.name;
-            document.getElementById('petModal').dataset.breed = petCard.dataset.breed;
-            document.getElementById('petModal').dataset.gender = petCard.dataset.gender;
-            document.getElementById('petModal').dataset.age = petCard.dataset.age;
-            document.getElementById('petModal').dataset.location = petCard.dataset.location;
-            document.getElementById('petModal').dataset.price = petCard.dataset.price;
-            document.getElementById('petModal').dataset.description = petCard.dataset.description;
-            document.getElementById('petModal').dataset.image = petCard.dataset.image;
-
-            // Show modal
-            document.getElementById('petModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-
-            setTimeout(() => lucide.createIcons(), 100);
-        }
-
-        function closeModal() {
-            document.getElementById('petModal').classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-
-        document.getElementById('closeModal').addEventListener('click', closeModal);
-        document.getElementById('modalOverlay').addEventListener('click', closeModal);
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-        });
-
         // ========== CART FUNCTIONS ==========
         function addToCart(petData, buyNow = false) {
             if (!isLoggedIn) {
@@ -421,7 +256,6 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
                 return;
             }
 
-            // Create form data to send to add_to_cart.php
             const formData = new FormData();
             formData.append('name', petData.name);
             formData.append('breed', petData.breed);
@@ -433,13 +267,17 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
             formData.append('image', petData.image);
 
             fetch('add_to_cart.php', {
+                    headers: {Accept:'application/json'},
                     method: 'POST',
                     body: formData
                 })
-                .then(response => response.text())
+                .then(response => {
+                    if (!response.ok) throw new Error('Cart update failed');
+                    return response.json();
+                })
                 .then(data => {
+                    document.querySelector('.lp-cart').lastChild.textContent = 'Cart (' + data.count + ')';
                     if (buyNow) {
-                        // Redirect to checkout page
                         window.location.href = 'checkout.php';
                     } else {
                         showToast('Pet added to cart!', 'success');
@@ -451,7 +289,6 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
                 });
         }
 
-        // ========== BUTTON HANDLERS ==========
         function handleBuyNow(button) {
             const petCard = button.closest('.pet-card');
             const petData = {
@@ -482,58 +319,8 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
             addToCart(petData, false);
         }
 
-        function handleModalBuyNow() {
-            const modal = document.getElementById('petModal');
-            const petData = {
-                name: modal.dataset.name,
-                breed: modal.dataset.breed,
-                gender: modal.dataset.gender,
-                age: modal.dataset.age,
-                location: modal.dataset.location,
-                price: modal.dataset.price,
-                description: modal.dataset.description,
-                image: modal.dataset.image
-            };
-            addToCart(petData, true);
-        }
-
-        function handleModalAddToCart() {
-            const modal = document.getElementById('petModal');
-            const petData = {
-                name: modal.dataset.name,
-                breed: modal.dataset.breed,
-                gender: modal.dataset.gender,
-                age: modal.dataset.age,
-                location: modal.dataset.location,
-                price: modal.dataset.price,
-                description: modal.dataset.description,
-                image: modal.dataset.image
-            };
-            addToCart(petData, false);
-        }
-
         // ========== TOAST NOTIFICATIONS ==========
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = `toast toast-${type}`;
 
-            const icon = type === 'success' ? 'check-circle' : 'alert-circle';
-
-            toast.innerHTML = `
-                <i data-lucide="${icon}"></i>
-                <span>${message}</span>
-            `;
-
-            container.appendChild(toast);
-            lucide.createIcons();
-
-            // Auto remove after 3 seconds
-            setTimeout(() => {
-                toast.classList.add('toast-hide');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
 
         // ========== FILTERING (unchanged) ==========
         let currentSearch = '';
@@ -611,6 +398,7 @@ $isLoggedIn = isset($_SESSION['user_id']) ? 'true' : 'false';
         filterPets();
         setTimeout(() => lucide.createIcons(), 500);
     </script>
+
 
 </body>
 

@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <?php
 $targetDir = "uploads/";
 $targetFile = $targetDir . basename($_FILES["image"]["name"]);
@@ -18,6 +19,7 @@ $sql = "INSERT INTO lost_notices (pet_name, breed, location, contact, descriptio
         VALUES ('$petName', '$breed', '$location', '$contact', '$description', '$targetFile')";
 
 if ($conn->query($sql) === TRUE) {
+    $_SESSION['flash'] = 'Lost pet notice published.';
     header("Location: display-notice.php");
     exit();
 } else {

@@ -519,3 +519,8 @@ body {
     height: 200px;
   }
 }
+/* Unified Clean Typography & Responsive Scaling */
+h1 { font-size: clamp(1.85rem, 4vw, 3rem); line-height: 1.2; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.25; letter-spacing: -0.015em; }
+h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.35; }
+p  { font-size: clamp(0.95rem, 1.2vw, 1.05rem); line-height: 1.65; }

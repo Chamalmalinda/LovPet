@@ -17,144 +17,36 @@ if (session_status() === PHP_SESSION_NONE) {
     <link rel="stylesheet" href="cat-care.css">
     
     <!-- Google Fonts & Lucide Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
 
     <!-- ===== NAVIGATION (Dynamic, same as homepage) ===== -->
-    <nav class="navbar">
-        <div class="container nav-content">
-            <a href="index.php" class="logo">
-                <div class="logo-icon">
-                    <i data-lucide="paw-print"></i>
-                </div>
-                <span class="logo-text">LovPet</span>
-            </a>
-
-            <ul class="nav-menu">
-                <li><a href="index.php" class="<?= basename($_SERVER['PHP_SELF']) == 'index.php' ? 'active' : '' ?>">Home</a></li>
-                <li><a href="about.php">About</a></li>
-                <li><a href="find-pet.php">Buy a Pet</a></li>
-                <li><a href="product.php">Products</a></li>
-                <li><a href="display-notice.php">Lost Pets</a></li>
-                <li><a href="cart.php">Cart</a></li>
-            
-
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <!-- Logged in -->
-                    <li>Welcome, <?= htmlspecialchars($_SESSION['fullname']) ?></li>
-                    <li>
-                        <?php if ($_SESSION['user_type'] === 'admin'): ?>
-                            <a href="admin-dashboard.php" class="btn-primary">Admin Dashboard</a>
-                        <?php elseif ($_SESSION['user_type'] === 'seller'): ?>
-                            <a href="seller_dashboard.php" class="btn-primary">My Dashboard</a>
-                        <?php elseif ($_SESSION['user_type'] === 'buyer'): ?>
-                            <a href="buyer_dashboard.php" class="btn-primary">My Dashboard</a>
-                        <?php endif; ?>
-                    </li>
-                    <li><a href="logout.php" class="btn-secondary">Logout</a></li>
-                <?php else: ?>
-                    <!-- Not logged in -->
-                    <li><a href="login.php" class="btn-primary">Login</a></li>
-                    <li><a href="register.php" class="btn-secondary">Sign Up</a></li>
-                <?php endif; ?>
-            </ul>
-        </div>
-    </nav>
+    <?php require __DIR__.'/navigation.php'; ?>
 
     <!-- ===== HERO SECTION (Cat Care specific) ===== -->
-    <section class="hero cat-care-hero">
-        <div class="hero-decoration hero-decoration-1"></div>
-        <div class="hero-decoration hero-decoration-2"></div>
-        <div class="container hero-content">
-            <div class="hero-text">
-                <div class="hero-badge">
-                    <i data-lucide="sparkles"></i>
-                    <span>Complete Cat Care Guide</span>
-                </div>
-                <h1>Everything Your <span style="color: var(--primary-color);">Feline Friend</span> Needs</h1>
-                <p>From popular breeds to essential care tips — nutrition, grooming, litter training, and health. Give your cat the love they deserve.</p>
-                <div class="hero-buttons">
-                    <a href="#breeds" class="btn btn-primary">
-                        <span>Explore Breeds</span>
-                        <i data-lucide="arrow-right"></i>
-                    </a>
-                    <a href="#tips" class="btn btn-secondary">
-                        <span>Care Tips</span>
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-icon">
-                            <i data-lucide="cat"></i>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-number">70+</div>
-                            <div class="stat-label">Breeds</div>
-                        </div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">
-                            <i data-lucide="check-circle"></i>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-number">100+</div>
-                            <div class="stat-label">Care Tips</div>
-                        </div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">
-                            <i data-lucide="users"></i>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-number">3k+</div>
-                            <div class="stat-label">Happy Cats</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="hero-card card-1">
-                    <div class="pet-icon pet-icon-cat">
-                        <i data-lucide="cat"></i>
-                    </div>
-                    <div class="card-content">
-                        <h3>Persian</h3>
-                        <p>Sweet & Calm</p>
-                    </div>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="hero-card card-2">
-                    <div class="pet-icon pet-icon-cat2">
-                        <i data-lucide="cat"></i>
-                    </div>
-                    <div class="card-content">
-                        <h3>Siamese</h3>
-                        <p>Vocal & Playful</p>
-                    </div>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="hero-card card-3">
-                    <div class="pet-icon pet-icon-cat3">
-                        <i data-lucide="cat"></i>
-                    </div>
-                    <div class="card-content">
-                        <h3>Bengal</h3>
-                        <p>Active & Wild</p>
-                    </div>
-                    <div class="card-shine"></div>
-                </div>
-            </div>
+    <section class="lp-feature lp-guide">
+        <div class="lp-intro">
+            <span>LovPet &nbsp; / &nbsp; Care guides</span>
+            <h1>Cat care</h1>
+            <p>Learn about feeding, grooming and litter training, then compare five popular cat breeds.</p>
+            <div><a href="#breeds" class="lp-action">Explore breeds <i data-lucide="arrow-down"></i></a><a href="#tips">Care tips</a></div>
         </div>
+        <img src="img/Catyyyyyy.jpg" alt="A grey cat resting on a wooden floor">
     </section>
 
     <!-- ===== POPULAR CAT BREEDS SECTION ===== -->
     <section id="breeds" class="breeds-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">🐱 Popular Breeds</span>
+                <span class="section-badge">Popular Breeds</span>
                 <h2>Find Your Purrfect Match</h2>
                 <p>Each breed has unique traits. Learn about their personality, care needs, and more.</p>
             </div>
@@ -175,7 +67,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Affection: High</span>
                         </div>
                         <p>Sweet, gentle, and quiet. Persians are ideal for calm households. Their long coat requires daily brushing and regular bathing.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Siamese -->
@@ -194,7 +86,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Trainability: High</span>
                         </div>
                         <p>Energetic, vocal, and people-oriented. Siamese cats form strong bonds and enjoy interactive play. Their short coat is easy to maintain.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Bengal -->
@@ -213,13 +105,13 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Trainability: High</span>
                         </div>
                         <p>Adventurous, intelligent, and athletic. Bengals need plenty of exercise and mental stimulation. Their unique spotted coat requires minimal grooming.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Maine Coon -->
                 <div class="breed-card">
                     <div class="breed-image">
-                        <img src="img/maine-coon.jpg" alt="Maine Coon">
+                        <img src="img/Maine_Coon.jpg" alt="Maine Coon">
                         <div class="breed-overlay">
                             <span class="breed-tag">Gentle Giant</span>
                         </div>
@@ -232,13 +124,13 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Trainability: High</span>
                         </div>
                         <p>Friendly, dog-like, and adaptable. Maine Coons are known for their large size and tufted ears. Weekly brushing keeps their coat healthy.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
                 <!-- Ragdoll -->
                 <div class="breed-card">
                     <div class="breed-image">
-                        <img src="img/ragdoll.jpg" alt="Ragdoll">
+                        <img src="img/Ragdoll.jpg" alt="Ragdoll">
                         <div class="breed-overlay">
                             <span class="breed-tag">Fluffy</span>
                         </div>
@@ -251,7 +143,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <span><i data-lucide="brain"></i> Affection: Very High</span>
                         </div>
                         <p>Relaxed, affectionate, and floppy. Ragdolls go limp when picked up. They are great with children and other pets. Brush 2-3 times a week.</p>
-                        <a href="#" class="breed-link">Read more →</a>
+                        
                     </div>
                 </div>
             </div>
@@ -262,7 +154,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <section id="tips" class="tips-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">❤️ Essential Care</span>
+                <span class="section-badge">Essential Care</span>
                 <h2>How to Keep Your Cat Happy & Healthy</h2>
                 <p>Simple daily habits that make a big difference.</p>
             </div>
@@ -327,7 +219,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <section class="essentials-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">🛍️ Shop Essentials</span>
+                <span class="section-badge">Shop Essentials</span>
                 <h2>Everything Your Cat Needs</h2>
                 <p>Food, medicine, accessories — we've got it covered.</p>
             </div>
@@ -350,7 +242,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 </div>
                 <div class="essential-card">
                     <div class="essential-icon">
-                        <i data-lucide="toy"></i>
+                        <i data-lucide="puzzle"></i>
                     </div>
                     <h3>Collars & Leashes</h3>
                     <p>Comfortable, breakaway collars for safety.</p>
@@ -400,12 +292,8 @@ if (session_status() === PHP_SESSION_NONE) {
                     </div>
                     <p class="footer-description">Connecting loving pets with caring families across Sri Lanka since 2020.</p>
                     <div class="social-links">
-                        <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
-                            <i data-lucide="instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/yourprofile" target="_blank" aria-label="Facebook">
-                            <i data-lucide="facebook"></i>
-                        </a>
+                        
+                        
                     </div>
                 </div>
                 <div class="footer-column">
@@ -425,7 +313,7 @@ if (session_status() === PHP_SESSION_NONE) {
                         <li><a href="terms.php">Terms of Service</a></li>
                         <li><a href="privacy.php">Privacy Policy</a></li>
                         <li><a href="cart.php">Cart</a></li>
-                        <li><a href="login.php">Sign Up</a></li>
+                        <li><a href="register.php">Sign Up</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
@@ -452,5 +340,6 @@ if (session_status() === PHP_SESSION_NONE) {
     <script>
         lucide.createIcons();
     </script>
+<a class="lp-credit" href="Credits.txt">Photo credits</a>
 </body>
 </html>

@@ -16,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'], $_POST['breed
   ];
 
   $_SESSION['cart'][] = $item;
+  $_SESSION['flash']='Added to your cart.';
   header("Location: cart.php");
   exit;
 }
@@ -24,6 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'], $_POST['breed
 if (isset($_GET['remove'])) {
   $index = (int)$_GET['remove'];
   if (isset($_SESSION['cart'][$index])) {
+    $_SESSION['flash']='Removed from your cart.';
     unset($_SESSION['cart'][$index]);
     $_SESSION['cart'] = array_values($_SESSION['cart']); // Re-index
   }
@@ -44,13 +46,18 @@ foreach ($_SESSION['cart'] as $item) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Your Cart - LovPet</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  
+  
   <link rel="stylesheet" href="cart.css" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
   <!-- Fixed Home Icon (top-left) -->
   <a href="index.php" class="back-home" aria-label="Back to Home">
@@ -76,7 +83,7 @@ foreach ($_SESSION['cart'] as $item) {
           <?php foreach ($_SESSION['cart'] as $index => $item): ?>
             <div class="cart-item">
               <div class="item-image">
-                <img src="<?= htmlspecialchars($item['image'] ?? 'img/placeholder.jpg') ?>" alt="<?= htmlspecialchars($item['name'] ?? '') ?>">
+                <img src="<?= htmlspecialchars($item['image'] ?? 'img/unavailable.svg') ?>" alt="<?= htmlspecialchars($item['name'] ?? '') ?>">
               </div>
               <div class="item-details">
                 <h3><?= htmlspecialchars($item['name'] ?? '') ?></h3>

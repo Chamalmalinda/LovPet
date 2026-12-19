@@ -21,7 +21,7 @@ $user = $userResult->fetch_assoc();
 if (isset($_GET['delete_pet'])) {
     $petId = intval($_GET['delete_pet']);
     $conn->query("DELETE FROM pets WHERE id = $petId AND seller_id = $userId");
-    header("Location: seller-dashboard.php");
+    header("Location: seller_dashboard.php");
     exit();
 }
 
@@ -50,35 +50,21 @@ $conn->close();
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seller Dashboard - LovPet</title>
   <link rel="stylesheet" href="seller-dashboard.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  
+  
+  <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
   <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container nav-content">
-      <div class="logo">
-        <div class="logo-icon">
-          <i data-lucide="paw-print"></i>
-        </div>
-        <span class="logo-text">LovPet</span>
-      </div>
-      <div class="nav-actions">
-        <a href="index.php" class="nav-btn">
-          <i data-lucide="home"></i>
-          <span>Home</span>
-        </a>
-        <a href="logout.php" class="nav-btn logout">
-          <i data-lucide="log-out"></i>
-          <span>Logout</span>
-        </a>
-      </div>
-    </div>
-  </nav>
+  <?php require __DIR__.'/navigation.php'; ?>
 
   <!-- Dashboard Container -->
   <div class="dashboard-wrapper">
@@ -288,7 +274,7 @@ $conn->close();
           </div>
           <h3>Browse Store</h3>
           <p>View your storefront as customers see it</p>
-          <a href="seller-index.php" class="qa-btn">
+          <a href="index.php" class="qa-btn">
             <span>View Store</span>
             <i data-lucide="arrow-right"></i>
           </a>

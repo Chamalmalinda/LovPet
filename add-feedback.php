@@ -24,7 +24,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $conn->close();
 
         // Redirect to feedback listing page after successful submission
-        header("Location: feedback.php");
+        $_SESSION['flash'] = 'Thank you for your feedback.';
+    header("Location: feedback.php");
         exit;
     } else {
         $error = "Both fields are required.";
@@ -39,13 +40,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <title>Add Feedback - LovPet 🐾</title>
     
     <!-- Google Fonts & Lucide Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
     
     <!-- Page-specific styles -->
     <link rel="stylesheet" href="add-feedback.css">
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
     <div class="feedback-page">
         <!-- Simple Header with Logo & Back Button (LovPet style) -->
         <div class="feedback-header">

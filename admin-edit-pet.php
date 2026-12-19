@@ -3,7 +3,7 @@ session_start();
 
 // Admin access only
 if (!isset($_SESSION['user_id']) || $_SESSION['user_type'] !== 'admin') {
-    header("Location: login.php");
+    header("Location: admin/");
     exit();
 }
 
@@ -50,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $imagePath = $uploadDir . $imageName;
 
         if (!move_uploaded_file($_FILES['image']['tmp_name'], $imagePath)) {
-            echo "<script>alert('❌ Failed to upload image.');</script>";
+            $_SESSION['flash']='Could not save your changes. Check the image and try again.'; header("Location: admin-edit-pet.php?id=$petId"); exit;
             exit();
         }
     }
@@ -64,10 +64,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                   WHERE id=$petId";
 
     if ($conn->query($updateSql) === TRUE) {
-        echo "<script>alert('✅ Pet updated successfully!'); window.location='admin-dashboard.php#pets';</script>";
+        $_SESSION['flash']='Pet updated successfully.'; header('Location: admin-dashboard.php#pets');
         exit();
     } else {
-        echo "<script>alert('❌ Error updating pet: " . $conn->error . "');</script>";
+        $_SESSION['flash']='Could not save your changes. Check the image and try again.'; header("Location: admin-edit-pet.php?id=$petId"); exit;
     }
 }
 
@@ -80,11 +80,16 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Edit Pet - LovPet 🐾</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
     <link rel="stylesheet" href="admin-edit-pet.css">
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
     <!-- ===== NAVIGATION (Admin Minimal) ===== -->
     <nav class="admin-nav">

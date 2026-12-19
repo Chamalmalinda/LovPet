@@ -12,60 +12,21 @@ if (session_status() === PHP_SESSION_NONE) {
     <title>Frequently Asked Questions - LovPet 🐾</title>
     
     <!-- Google Fonts & Lucide Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
     
     <!-- Stylesheet -->
     <link rel="stylesheet" href="faq.css">
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
-    <!-- ===== NAVIGATION (Modern LovPet Style) ===== -->
-    <nav class="navbar">
-        <div class="container nav-content">
-            <a href="index.php" class="logo">
-                <div class="logo-icon">
-                    <i data-lucide="paw-print"></i>
-                </div>
-                <span class="logo-text">LovPet</span>
-            </a>
-
-            <ul class="nav-menu">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="about.php">About</a></li>
-                <li><a href="find-pet.php">Buy a Pet</a></li>
-                <li><a href="product.php">Products</a></li>
-                <li><a href="display-notice.php">Lost Pets</a></li>
-                <li><a href="cart.php">Cart</a></li>
-                
-
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <!-- Logged in -->
-                    <li class="welcome-text">Welcome, <?= htmlspecialchars($_SESSION['fullname'] ?? '') ?></li>
-                    <li>
-                        <?php if (($_SESSION['user_type'] ?? '') === 'admin'): ?>
-                            <a href="admin-dashboard.php" class="btn-primary">Admin Dashboard</a>
-                        <?php elseif (($_SESSION['user_type'] ?? '') === 'seller'): ?>
-                            <a href="seller-index.php" class="btn-primary">My Dashboard</a>
-                        <?php elseif (($_SESSION['user_type'] ?? '') === 'buyer'): ?>
-                            <a href="buyer-index.php" class="btn-primary">My Dashboard</a>
-                        <?php endif; ?>
-                    </li>
-                    <li><a href="logout.php" class="btn-secondary">Logout</a></li>
-                <?php else: ?>
-                    <!-- Not logged in -->
-                    <li><a href="login.php" class="btn-primary">Login</a></li>
-                    <li><a href="register.php" class="btn-secondary">Sign Up</a></li>
-                <?php endif; ?>
-            </ul>
-
-            <button class="mobile-menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+    <!-- Navigation (same as before) -->
+    <?php require __DIR__.'/navigation.php'; ?>
 
     <!-- ===== HERO SECTION ===== -->
     <section class="faq-hero">
@@ -83,8 +44,8 @@ if (session_status() === PHP_SESSION_NONE) {
                 <!-- Search Bar (Visual Only) -->
                 <div class="faq-search">
                     <i data-lucide="search"></i>
-                    <input type="text" placeholder="Search FAQs..." id="faqSearch" readonly>
-                    <span class="search-hint">Press Enter to search</span>
+                    <input type="text" placeholder="Search FAQs..." id="faqSearch" aria-label="Search FAQs">
+                    <span class="search-hint" role="status"></span>
                 </div>
             </div>
         </div>
@@ -125,7 +86,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Visit our <a href="find-pet.php">"Find a Pet"</a> page, browse available pets, and click on a pet you're interested in. Review their profile, then click the "Add to Cart" button. Proceed to checkout to complete the adoption process. Each shelter or rescue group that lists pets on LovPet has its own adoption policies and fees [citation:1][citation:5].</p>
+                            <p>Visit our <a href="find-pet.php">"Find a Pet"</a> page, browse available pets, and click on a pet you're interested in. Review their profile, then click the "Add to Cart" button. Proceed to checkout to complete the adoption process. Each shelter or rescue group that lists pets on LovPet has its own adoption policies and fees.</p>
                         </div>
                     </div>
 
@@ -135,7 +96,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Pets shown in the "Find a Pet" section are generally available. Once adopted, they are removed from public listings automatically. However, please note that we often receive multiple applications for popular pets. If a pet has an "Adoption Pending" tag, we are still accepting applications but the pet may be on hold [citation:1][citation:5].</p>
+                            <p>Pets shown in the "Find a Pet" section are generally available. Once adopted, they are removed from public listings automatically. However, please note that we often receive multiple applications for popular pets. If a pet has an "Adoption Pending" tag, we are still accepting applications but the pet may be on hold.</p>
                         </div>
                     </div>
 
@@ -145,7 +106,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Response times vary by shelter or rescue group. Some respond within minutes, while others may take a few days or up to 10 business days. We're a volunteer-based organization and receive high volumes of applications. If you don't hear back within 10 days, please feel free to follow up with the shelter directly [citation:1][citation:5].</p>
+                            <p>Response times vary by shelter or rescue group. Some respond within minutes, while others may take a few days or up to 10 business days. We're a volunteer-based organization and receive high volumes of applications. If you don't hear back within 10 days, please feel free to follow up with the shelter directly.</p>
                         </div>
                     </div>
 
@@ -155,7 +116,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Each shelter and rescue group has its own adoption requirements. Generally, you'll need to complete an adoption application, provide references, agree to a home check (in some cases), and pay an adoption fee. Requirements may include being 21+, having a stable home environment, and demonstrating the ability to care for the pet [citation:1][citation:10].</p>
+                            <p>Each shelter and rescue group has its own adoption requirements. Generally, you'll need to complete an adoption application, provide references, agree to a home check (in some cases), and pay an adoption fee. Requirements may include being 21+, having a stable home environment, and demonstrating the ability to care for the pet.</p>
                         </div>
                     </div>
 
@@ -165,7 +126,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Adoption fees help cover the cost of veterinary care, vaccinations, spaying/neutering, microchipping, food, and transportation. These fees also support other animals in the shelter who may have medical bills much higher than the adoption fee. Your fee helps the organization continue its mission of rescuing and rehoming pets [citation:1][citation:9].</p>
+                            <p>Adoption fees help cover the cost of veterinary care, vaccinations, spaying/neutering, microchipping, food, and transportation. These fees also support other animals in the shelter who may have medical bills much higher than the adoption fee. Your fee helps the organization continue its mission of rescuing and rehoming pets.</p>
                         </div>
                     </div>
 
@@ -175,7 +136,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Yes, out-of-district adoptions are possible but depend on the specific shelter's policies. Some shelters offer transport services for approved adopters. Currently, we facilitate transport to selected locations. Please contact the specific shelter through the pet's profile page for details about their out-of-area adoption policies [citation:1][citation:5].</p>
+                            <p>Yes, out-of-district adoptions are possible but depend on the specific shelter's policies. Some shelters offer transport services for approved adopters. Currently, we facilitate transport to selected locations. Please contact the specific shelter through the pet's profile page for details about their out-of-area adoption policies.</p>
                         </div>
                     </div>
                 </div>
@@ -231,7 +192,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Each product page includes detailed sizing information and measurement guidelines. For best results, measure your pet accurately—neck girth for collars, chest girth for harnesses, and back length for clothing. Compare your pet's measurements with our size chart before ordering. If you need additional guidance, our customer support team is happy to help [citation:7].</p>
+                            <p>Each product page includes detailed sizing information and measurement guidelines. For best results, measure your pet accurately—neck girth for collars, chest girth for harnesses, and back length for clothing. Compare your pet's measurements with our size chart before ordering. If you need additional guidance, our customer support team is happy to help.</p>
                         </div>
                     </div>
 
@@ -241,7 +202,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>We can accommodate order changes (size, color, quantity) if the order hasn't been processed and shipped yet. Contact our customer support immediately at lovpet123@gmail.com with your order number and requested changes. We'll do our best to assist you [citation:7].</p>
+                            <p>We can accommodate order changes (size, color, quantity) if the order hasn't been processed and shipped yet. Contact our customer support immediately at lovpet123@gmail.com with your order number and requested changes. We'll do our best to assist you.</p>
                         </div>
                     </div>
 
@@ -251,7 +212,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Yes, you can cancel your order if it hasn't been shipped yet. Please email us at lovpet123@gmail.com as soon as possible with your order number and cancellation request. Once an order has been processed and shipped, we cannot cancel it, but you may return it after delivery [citation:7].</p>
+                            <p>Yes, you can cancel your order if it hasn't been shipped yet. Please email us at lovpet123@gmail.com as soon as possible with your order number and cancellation request. Once an order has been processed and shipped, we cannot cancel it, but you may return it after delivery.</p>
                         </div>
                     </div>
 
@@ -279,7 +240,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Delivery times vary based on your location. For Colombo and major cities, delivery takes 1–2 business days. For other areas, please allow 2–4 business days. Orders over LKR 5,000 qualify for free standard delivery. You'll receive a tracking number once your order ships [citation:3][citation:7].</p>
+                            <p>Delivery times vary based on your location. For Colombo and major cities, delivery takes 1–2 business days. For other areas, please allow 2–4 business days. Orders over LKR 5,000 qualify for free standard delivery. You'll receive a tracking number once your order ships.</p>
                         </div>
                     </div>
 
@@ -289,7 +250,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Currently, we only ship within Sri Lanka. We do not offer international shipping at this time. If you're located outside Sri Lanka and wish to purchase our products, you may consider using package forwarding services or checking with local retailers that carry similar pet products [citation:7].</p>
+                            <p>Currently, we only ship within Sri Lanka. We do not offer international shipping at this time. If you're located outside Sri Lanka and wish to purchase our products, you may consider using package forwarding services or checking with local retailers that carry similar pet products.</p>
                         </div>
                     </div>
 
@@ -299,7 +260,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>First, check your tracking information for updates. Delays can occur due to weather conditions, customs clearance, or logistical issues. If your order is significantly delayed (beyond the estimated delivery window), please contact us at lovpet123@gmail.com and we'll investigate the matter [citation:7].</p>
+                            <p>First, check your tracking information for updates. Delays can occur due to weather conditions, customs clearance, or logistical issues. If your order is significantly delayed (beyond the estimated delivery window), please contact us at lovpet123@gmail.com and we'll investigate the matter.</p>
                         </div>
                     </div>
 
@@ -309,7 +270,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>You may be able to change your delivery address if the order hasn't been shipped yet. Please contact us immediately with your order number and corrected address. Once the order is in transit, we cannot modify the delivery address [citation:7].</p>
+                            <p>You may be able to change your delivery address if the order hasn't been shipped yet. Please contact us immediately with your order number and corrected address. Once the order is in transit, we cannot modify the delivery address.</p>
                         </div>
                     </div>
                 </div>
@@ -327,7 +288,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>We accept returns within 30 days of receiving your item. To be eligible, items must be unused, unworn, in the same condition as received, with all tags attached and in original packaging. You'll need to provide proof of purchase. Please note that certain items are non-returnable: pet food, personalized items, and gift cards [citation:7].</p>
+                            <p>We accept returns within 30 days of receiving your item. To be eligible, items must be unused, unworn, in the same condition as received, with all tags attached and in original packaging. You'll need to provide proof of purchase. Please note that certain items are non-returnable: pet food, personalized items, and gift cards.</p>
                         </div>
                     </div>
 
@@ -337,7 +298,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>To initiate a return, please contact us at lovpet123@gmail.com with your order number and reason for return. Our customer service team will guide you through the return process. Please do not send items back without first requesting a return—they will not be accepted [citation:7].</p>
+                            <p>To initiate a return, please contact us at lovpet123@gmail.com with your order number and reason for return. Our customer service team will guide you through the return process. Please do not send items back without first requesting a return—they will not be accepted.</p>
                         </div>
                     </div>
 
@@ -347,7 +308,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>If you receive a defective, damaged, or incorrect item, please contact us immediately at lovpet123@gmail.com. Provide your order number, description of the issue, and photos of the damaged/incorrect item if applicable. We'll evaluate the issue and make it right—whether through replacement, refund, or other appropriate resolution [citation:7].</p>
+                            <p>If you receive a defective, damaged, or incorrect item, please contact us immediately at lovpet123@gmail.com. Provide your order number, description of the issue, and photos of the damaged/incorrect item if applicable. We'll evaluate the issue and make it right—whether through replacement, refund, or other appropriate resolution.</p>
                         </div>
                     </div>
 
@@ -357,7 +318,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Once your return is approved, we'll process your refund within 10 business days. The refund will be issued to your original payment method. Please note that your bank or credit card company may take additional time to post the refund to your account. If more than 15 business days have passed since approval and you haven't received your refund, please contact us [citation:7].</p>
+                            <p>Once your return is approved, we'll process your refund within 10 business days. The refund will be issued to your original payment method. Please note that your bank or credit card company may take additional time to post the refund to your account. If more than 15 business days have passed since approval and you haven't received your refund, please contact us.</p>
                         </div>
                     </div>
                 </div>
@@ -413,7 +374,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Most shelter and rescue pets receive age-appropriate vaccinations before adoption. Each pet's profile includes information about their medical history, including vaccination status. If you have specific questions about a pet's health, please contact the shelter or rescue group directly through their profile page [citation:10].</p>
+                            <p>Most shelter and rescue pets receive age-appropriate vaccinations before adoption. Each pet's profile includes information about their medical history, including vaccination status. If you have specific questions about a pet's health, please contact the shelter or rescue group directly through their profile page.</p>
                         </div>
                     </div>
 
@@ -433,7 +394,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Unless a pet's bio specifically states they are potty trained, you should assume they are not. Many rescue animals come from challenging circumstances and may not have been exposed to housetraining. Potty training is typically the responsibility of the adopter. We provide resources and tips to help you with this process [citation:5].</p>
+                            <p>Unless a pet's bio specifically states they are potty trained, you should assume they are not. Many rescue animals come from challenging circumstances and may not have been exposed to housetraining. Potty training is typically the responsibility of the adopter. We provide resources and tips to help you with this process.</p>
                         </div>
                     </div>
                 </div>
@@ -451,7 +412,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>You can reach us via email at <strong>lovpet123@gmail.com</strong> or call <strong>071-4577814</strong>. Our support hours are Monday to Friday, 9:00 AM – 5:00 PM. We strive to respond to all inquiries within 24 hours on business days [citation:3].</p>
+                            <p>You can reach us via email at <strong>lovpet123@gmail.com</strong> or call <strong>071-4577814</strong>. Our support hours are Monday to Friday, 9:00 AM – 5:00 PM. We strive to respond to all inquiries within 24 hours on business days.</p>
                         </div>
                     </div>
 
@@ -461,7 +422,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>All shelters and rescue groups on LovPet undergo screening and must provide a veterinarian reference. If you have concerns about a specific organization, please contact us at lovpet123@gmail.com with the full name, city, and details of the group. We take these matters seriously and investigate all complaints [citation:1].</p>
+                            <p>All shelters and rescue groups on LovPet undergo screening and must provide a veterinarian reference. If you have concerns about a specific organization, please contact us at lovpet123@gmail.com with the full name, city, and details of the group. We take these matters seriously and investigate all complaints.</p>
                         </div>
                     </div>
 
@@ -515,15 +476,9 @@ if (session_status() === PHP_SESSION_NONE) {
                         Sri Lanka's most trusted pet platform. Connecting loving pets with caring families since 2020.
                     </p>
                     <div class="social-links">
-                        <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
-                            <i data-lucide="instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/yourprofile" target="_blank" aria-label="Facebook">
-                            <i data-lucide="facebook"></i>
-                        </a>
-                        <a href="#" aria-label="Twitter">
-                            <i data-lucide="twitter"></i>
-                        </a>
+                        
+                        
+                        
                     </div>
                 </div>
 
@@ -545,7 +500,7 @@ if (session_status() === PHP_SESSION_NONE) {
                         <li><a href="terms.php">Terms of Service</a></li>
                         <li><a href="privacy.php">Privacy Policy</a></li>
                         <li><a href="cart.php">Cart</a></li>
-                        <li><a href="login.php">Sign Up</a></li>
+                        <li><a href="register.php">Sign Up</a></li>
                     </ul>
                 </div>
 
@@ -617,34 +572,29 @@ if (session_status() === PHP_SESSION_NONE) {
         const categoryTabs = document.querySelectorAll('.category-tab');
         const categoryGroups = document.querySelectorAll('.faq-category-group');
 
-        categoryTabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                // Update active tab
-                categoryTabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                
-                const selectedCategory = tab.dataset.category;
-                
-                // Show/hide category groups
-                categoryGroups.forEach(group => {
-                    if (selectedCategory === 'all' || group.dataset.category === selectedCategory) {
-                        group.style.display = 'block';
-                    } else {
-                        group.style.display = 'none';
-                    }
-                });
-            });
-        });
-
-        // Search functionality (visual placeholder)
         const searchInput = document.getElementById('faqSearch');
-        if (searchInput) {
-            searchInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    alert('🔍 Search feature coming soon! For now, please browse categories or use Ctrl+F to find specific topics.');
-                }
+        function filterQuestions(){
+            const query = searchInput.value.trim().toLowerCase();
+            const category = document.querySelector('.category-tab.active').dataset.category;
+            let total = 0;
+            categoryGroups.forEach(group => {
+                let matches = 0;
+                group.querySelectorAll('.faq-item').forEach(item => {
+                    const visible = (category === 'all' || category === group.dataset.category) &&
+                        item.textContent.toLowerCase().includes(query);
+                    item.style.display = visible ? '' : 'none';
+                    if (visible) matches++;
+                });
+                group.style.display = matches ? '' : 'none';
+                total += matches;
             });
+            document.querySelector('.search-hint').textContent = query ? (total ? total + ' found' : 'No results') : '';
         }
+        categoryTabs.forEach(tab => tab.addEventListener('click', () => {
+            categoryTabs.forEach(t => t.classList.toggle('active', t === tab));
+            filterQuestions();
+        }));
+        searchInput.addEventListener('input',filterQuestions);
     </script>
 </body>
 </html>

@@ -1,0 +1,171 @@
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+ --ink:#1a1a1a;--orange:#ff6b35;--paper:#fff8f5;
+ --primary:var(--orange);--primary-color:var(--orange);--primary-dark:#e85a2a;
+ --text-dark:#1a1a1a;--text-light:#666;--border-color:#e0e0e0;
+ --shadow-md:0 6px 22px #4426170c;--shadow-lg:0 12px 32px #44261712;
+}
+html body,body :is(input,textarea,select,button,h1,h2,h3,h4,p,a){font-family:Inter,system-ui,sans-serif!important}
+body h1,body h2,body h3,body h4{line-height:1.18!important;text-wrap:balance;letter-spacing:-.035em!important;font-weight:720!important}
+body h1{font-size:clamp(2rem,4vw,3.25rem)!important}
+body h2{font-size:clamp(1.55rem,2.7vw,2.125rem)!important}
+body h3{font-size:1.22rem!important}
+body h4{font-size:1.06rem!important}
+body p{font-size:1rem!important;line-height:1.65!important;font-weight:400}
+body :is(.brand-header,.cart-header,.page-header,.dashboard-header,.form-header) h1{font-size:2rem!important}
+body :is(.login-card,.register-card,form,.modal-content,.sidebar) h2{font-size:1.45rem!important}
+body :is(.footer,.modal-content,.stat-card,.form-group,.input-group,.login-card,.register-card) p{font-size:.9rem!important}
+body :is(h1,h2,.logo-text){background-image:none!important;-webkit-text-fill-color:currentColor!important}
+body :focus-visible{outline:3px solid #357abd;outline-offset:3px}
+body .top-bar{background:var(--orange);color:white;padding:8px 0}
+.top-bar :is(a,span,svg){color:white}
+body .top-bar-content,.lp-inner,.lp-feature{width:min(1180px,92%);max-width:1180px;margin-inline:auto;padding-inline:0}
+.lp-nav{position:sticky;top:0;z-index:950;background:#fff;border-bottom:1px solid #f1e7e2}
+.lp-inner,#lp-links,.lp-nav a,.lp-action,.lp-intro>div{display:flex;align-items:center;gap:9px}
+.lp-inner{height:78px;justify-content:space-between;gap:clamp(28px,5vw,82px)}
+.lp-nav a,.lp-intro a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:590;white-space:nowrap}
+.lp-nav .lp-brand{font-size:26px;font-weight:800;letter-spacing:-1.2px}
+.lp-brand svg{background:var(--orange);padding:8px;color:white;width:40px;height:40px;border-radius:14px;transform:rotate(-9deg)}
+#lp-links{flex:1;gap:clamp(17px,2.15vw,36px)}
+#lp-links a{min-height:42px}
+#lp-links a:is(:hover,[aria-current]){color:var(--orange)}
+#lp-links [aria-current]{box-shadow:inset 0 -2px var(--orange)}
+.lp-cart{margin-left:auto}
+.lp-cart svg,.lp-action svg{width:19px;height:19px}
+body a.lp-action{background:var(--orange);color:white!important;border-radius:12px;padding:12px 21px;justify-content:center;transition:background .18s}
+body a.lp-action:hover{background:#e85a2a}
+.lp-toggle{display:none}
+.lp-feature{display:grid;grid-template-columns:48% 52%;background:linear-gradient(120deg,#fff5f0,#ffe8dc 55%,#ffd4bd);margin-block:34px 10px;overflow:hidden;border-radius:28px}
+.lp-feature img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:60% center}
+.lp-intro{padding:clamp(32px,5vw,72px) clamp(28px,4vw,62px);align-self:center}
+.lp-intro>span{color:#a13d16;font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.lp-intro h1{font-size:clamp(42px,5.1vw,70px)!important;letter-spacing:-.06em!important;line-height:1.02!important;color:var(--ink);margin:22px 0}
+.lp-intro p{color:#515151;max-width:42ch}
+.lp-intro>div{margin-top:30px;gap:23px;flex-wrap:wrap}
+.lp-intro .lp-action{background:var(--orange);min-height:50px}
+.lp-intro a:last-child{border-bottom:1px solid}
+body :is(.hero-decoration,.cta-decoration,.card-shine,.featured-badge,.care-icon-wrapper){display:none}
+body :is(.service-card,.care-card,.breed-card,.product-card,.pet-card,.login-card,.register-card,.stat-card,.hero-card){animation:none!important;opacity:1!important;border:1px solid #eae6e4;box-shadow:var(--shadow-md);border-radius:18px}
+body .service-card-featured{transform:none;background:white}
+body .care-image-dog{background:center 42%/cover url(img/11.jpeg)}
+body .care-image-cat{background:center/cover url(img/21.webp)}
+body .care-image-bird{background:center/cover url(img/29.jpg)}
+body .section-badge{background:none;padding:0;color:#a63d14;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+body :is(.login-card,.register-card) h1{color:var(--ink)}
+body :is(.signin-btn,.register-btn){background:linear-gradient(120deg,var(--orange),var(--primary-dark));box-shadow:0 5px 12px #ff6b3529}
+.lp-credit{display:block;text-align:center;padding:16px;color:var(--ink);background:white;font-size:.85rem}
+#lp-notices{position:fixed;bottom:22px;right:20px;width:min(380px,calc(100% - 40px));display:grid;gap:10px;z-index:99999}
+.lp-note{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:14px;background:var(--ink);color:white;font:500 15px/1.5 Inter,sans-serif;box-shadow:0 8px 30px #36271e33}
+.lp-note[data-error=true]{background:#872e23}
+.lp-note svg{flex:none;width:21px}
+.lp-note button{margin-left:auto;color:white;background:none;padding:4px;cursor:pointer;border:none;font-size:22px}
+@media(max-width:980px){
+ .lp-inner{height:66px}
+ .lp-toggle{display:grid;place-items:center;background:#fff0e9;color:var(--ink);border:0;border-radius:12px;width:44px;height:44px;cursor:pointer}
+ #lp-links{display:none;position:absolute;inset:100% 0 auto;background:white;padding:12px 5% 22px;box-shadow:0 15px 20px #4426171a;max-height:76dvh;overflow:auto}
+ .lp-toggle[aria-expanded=true]+#lp-links{display:grid;gap:5px}
+ .lp-cart{margin:0}
+ .lp-feature{grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
+ .lp-feature{grid-template-columns:1fr;margin-top:16px;border-radius:20px}
+ .lp-feature img{height:clamp(190px,58vw,340px)}
+ .lp-intro{padding:28px 22px}
+ .lp-intro>div{gap:16px;margin-top:20px}
+ .lp-intro a{font-size:14px}
+ .lp-intro .lp-action{padding:12px 14px}
+ .top-bar .contact-item:last-child{display:none}
+ body .top-bar-content{flex-direction:row;justify-content:space-between}
+ body .top-bar-content span{font-size:12px}
+ body :is(input,select,textarea){font-size:16px}
+ body .back-home{width:40px;height:40px;top:10px;left:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-padding-top:90px}
+body .lp-guide img{height:clamp(360px,31vw,460px)}
+body :is(.services,.breeds-section,.pet-care){padding-block:clamp(48px,5vw,72px)}
+body :is(.login-card,.register-card) .logo-icon{color:white;background:var(--orange);box-shadow:none}
+
+body .cta-section h2,body .cta-section p{color:white}
+body .cta-section .btn{background:white;color:var(--ink)}
+@media(max-width:740px){
+ body .lp-guide img{height:clamp(205px,58vw,340px)}
+ body .top-bar .top-right{display:flex}
+ body .top-bar .contact-item{display:flex}
+ body .top-bar .contact-item:last-child{display:none}
+ body .top-bar .contact-item span{display:inline}
+}
+
+/* LovPet brand and interactive states */
+:root{--secondary-color:#4a90e2;--accent-color:#ffd93d;--primary-light:#ff8556}
+.top-bar::before{display:none}
+.lp-brand svg{box-shadow:0 4px 10px #ff6b3533}
+.lp-nav .lp-brand{color:var(--primary-dark)}
+#lp-links a:is(:hover,[aria-current]){color:#bb4012}
+body .lp-action{font-weight:670;box-shadow:0 5px 12px #ff6b352b}
+.lp-intro h1 em{font-style:normal;color:#e85a2a}
+.lp-intro a:last-child{color:#265f9c;border-bottom-color:#4a90e2}
+.lp-intro a:last-child:hover{color:#174b80}
+.lp-intro>span{display:inline-flex;align-items:center;gap:9px}
+.lp-intro>span:before{content:'';width:25px;height:3px;background:var(--orange);border-radius:3px}
+body .lp-feature:not(.lp-guide) img{clip-path:ellipse(97% 120% at 97% 50%)}
+body .section-header{margin-bottom:32px}
+body .section-header .section-badge{margin-bottom:10px}
+body .section-header h2{margin:0 0 10px}
+body .lp-note{border-left:5px solid var(--orange)}
+body .lp-note[data-error=true]{border-color:#f94144}
+body .lp-note svg{color:#ffd93d}
+body .lp-note[data-error=true] svg{color:white}
+
+/* Keep the action and its icon in the same colour family. */
+:where(.service-card,.care-card,.value-card,.benefit-card,.tip-card,.essential-card,.stat-card,.vm-card,.breed-card,.product-card,.notice-card,.pet-card){
+ --tone:#fff2eb;--edge:#ffd6c2;--mark:#ff6b35;--label:#a53b11;
+}
+:is(.care-card,.value-card,.benefit-card,.essential-card,.breed-card):nth-child(3n+2),
+[data-tone=blue],.vision-card,.product-card,.tip-card:nth-child(2),.stat-card:has(.stat-icon-info){
+ --tone:#edf6ff;--edge:#cce3fb;--mark:#4a90e2;--label:#205e9d;
+}
+:is(.care-card,.value-card,.benefit-card,.essential-card,.breed-card):nth-child(3n),
+[data-tone=gold],.notice-card,.tip-card:nth-child(3),.stat-card:has(.stat-icon-warning){
+ --tone:#fff9df;--edge:#f6e4a0;--mark:#ffd93d;--label:#795300;
+}
+.tip-card:nth-child(4),.stat-card:has(.stat-icon-danger){
+ --tone:#fff0f1;--edge:#ffd2d6;--mark:#f94144;--label:#a82938;
+}
+.stat-card:has(.stat-icon-success){--tone:#eefaf2;--edge:#c3e9d1;--mark:#25ad68;--label:#166739}
+body :is(.service-card,.value-card,.benefit-card,.tip-card,.essential-card,.stat-card,.vm-card){
+ background:var(--tone);border:1px solid var(--edge);border-radius:20px;box-shadow:none;color:#1a1a1a;
+}
+body :is(.service-card,.value-card,.benefit-card,.tip-card,.essential-card,.vm-card) :is(.service-icon,.benefit-icon,.value-icon,.tip-icon-wrapper,.essential-icon,.vm-icon){
+ color:var(--label);background:white;border:1px solid var(--edge);box-shadow:0 4px 12px #40221408;
+}
+body :is(.value-card,.benefit-card,.tip-card,.essential-card,.vm-card) :is(.benefit-icon,.value-icon,.tip-icon-wrapper,.essential-icon,.vm-icon) svg{color:var(--label)}
+body :is(.benefit-card,.value-card,.tip-card,.essential-card,.vm-card) h3{color:#1a1a1a}
+body :is(.benefit-card,.value-card,.tip-card,.essential-card,.vm-card) p{color:#505050}
+body .services-grid,body .care-grid{gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body .service-card{display:flex;flex-direction:column;align-items:flex-start;padding:30px;text-align:left}
+body .service-card:before{display:none}
+body .service-card .service-icon{background:var(--mark);color:white;width:56px;height:56px;border:0;border-radius:17px;margin:0 0 22px}
+body .service-card[data-tone=gold] .service-icon{color:#604000}
+body .service-icon svg{width:28px;height:28px}
+body .service-card h3{margin-bottom:9px;font-size:1.38rem!important}
+body .service-card p{margin-bottom:20px;color:#505050}
+body .service-link,body .care-link{margin-top:auto;color:var(--label);font-weight:680}
+body .service-link::after,body .care-link::after{content:'';position:absolute;inset:0}
+body .care-card{position:relative;display:flex;flex-direction:column;background:var(--tone);border-color:var(--edge)}
+body .care-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;text-align:left;padding:26px}
+body .care-image:before{display:none}
+body .care-card .care-icon-wrapper{display:grid;place-items:center;position:absolute;bottom:14px;left:18px;width:44px;height:44px;background:white;border-radius:14px;box-shadow:0 3px 12px #0002}
+body .care-card .care-icon-wrapper svg{width:25px;height:25px;color:var(--label)}
+body :is(.service-card,.care-card,.breed-card,.pet-card,.product-card,.notice-card):hover,
+body :is(.service-card,.care-card):focus-within{transform:translateY(-4px);border-color:var(--mark);box-shadow:0 12px 26px #36271e12}
+body :is(.breed-card,.pet-card,.product-card,.notice-card) :is(.breed-tag,.category-badge,.pet-category,.product-category){color:var(--label);background:var(--tone)}
+body .cta-section{padding:72px 0}
+@media(max-width:850px){
+ body .services-grid,body .care-grid{grid-template-columns:1fr}
+ body .service-card{padding:24px}
+ body .care-image{height:clamp(190px,54vw,340px)}
+}
+@media(max-width:740px){
+ body .lp-feature:not(.lp-guide) img{clip-path:none}
+}

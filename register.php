@@ -2,6 +2,10 @@
 session_start(); // Added for consistency
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (!in_array($_POST['role'] ?? '', ['buyer','seller'], true)) {
+        http_response_code(400);
+        exit('Please choose Buyer or Seller.');
+    }
     $conn = new mysqli("localhost", "root", "", "lovpet_db");
 
     if ($conn->connect_error) {
@@ -17,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $confirm_password = $_POST['confirm-password'];
 
     if ($password !== $confirm_password) {
-        echo "<script>alert('Passwords do not match.'); window.history.back();</script>";
+        $_SESSION['flash'] = 'Passwords do not match.'; header('Location: register.php'); exit;
         exit();
     }
 
@@ -25,15 +29,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $checkEmail = $conn->query("SELECT * FROM users WHERE email = '$email'");
     if ($checkEmail->num_rows > 0) {
-        echo "<script>alert('Email already registered.'); window.history.back();</script>";
+        $_SESSION['flash'] = 'Email already registered.'; header('Location: register.php'); exit;
         exit();
     }
 
     $sql = "INSERT INTO users (fullname, email, address, contact, role, password)
-            VALUES ('$fullname', '$email', '$$address', '$contact', '$role', '$hashed_password')";
+            VALUES ('$fullname', '$email', '$address', '$contact', '$role', '$hashed_password')";
 
     if ($conn->query($sql) === TRUE) {
-        echo "<script>alert('Registration successful!'); window.location='login.php';</script>";
+        $_SESSION['flash'] = 'Registration successful!'; header('Location: login.php'); exit;
     } else {
         echo "Error: " . $conn->error;
     }
@@ -48,13 +52,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Register - LovPet</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  
+  
   <link rel="stylesheet" href="register.css" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
   <!-- Fixed Home Icon -->
   <a href="index.php" class="back-home" aria-label="Back to Home">
@@ -148,28 +157,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </div>
   </main>
 
-  <script>
-    lucide.createIcons();
-
-    function createToggleHandler(fieldId, iconId) {
-      const field = document.getElementById(fieldId);
-      const icon = document.getElementById(iconId);
-
-      const handler = (e) => {
-        if (e.type === 'touchstart') e.preventDefault(); // Prevent double fire on mobile
-        const type = field.type === 'password' ? 'text' : 'password';
-        field.type = type;
-        icon.setAttribute('data-lucide', type === 'password' ? 'eye' : 'eye-off');
-        lucide.createIcons();
-      };
-
-      icon.addEventListener('click', handler);
-      icon.addEventListener('touchstart', handler);
-    }
-
-    createToggleHandler('password', 'togglePassword');
-    createToggleHandler('confirm-password', 'toggleConfirm');
-  </script>
 
 </body>
 </html>

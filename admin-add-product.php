@@ -3,7 +3,7 @@ session_start();
 
 // Admin access only
 if (!isset($_SESSION['user_type']) || $_SESSION['user_type'] !== 'admin') {
-    header("Location: login.php");
+    header("Location: admin/");
     exit();
 }
 
@@ -50,13 +50,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <title>Admin Add Product - LovPet 🐾</title>
 
     <!-- Google Fonts & Lucide Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
 
     <!-- Page Styles -->
     <link rel="stylesheet" href="admin-add-product.css">
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
     <!-- ===== ADMIN NAVIGATION ===== -->
     <nav class="admin-nav">

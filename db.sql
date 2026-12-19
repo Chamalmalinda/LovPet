@@ -12,22 +12,6 @@ CREATE TABLE users (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE pets (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(100),
-  category VARCHAR(50),
-  breed VARCHAR(100),
-  gender VARCHAR(10),
-  age INT,
-  color VARCHAR(50),
-  address VARCHAR(255),
-  contact VARCHAR(20),
-  vaccinated VARCHAR(10),
-  price DECIMAL(10,2),
-  description TEXT,
-  image VARCHAR(255)
-);
-
 CREATE TABLE lost_notices (
   id INT AUTO_INCREMENT PRIMARY KEY,
   pet_name VARCHAR(100) NOT NULL,
@@ -41,7 +25,9 @@ CREATE TABLE lost_notices (
 
 CREATE TABLE IF NOT EXISTS pets (
   id INT AUTO_INCREMENT PRIMARY KEY,
+  seller_id INT NOT NULL,
   image VARCHAR(255),
+  images TEXT,
   name VARCHAR(100),
   category VARCHAR(50),
   breed VARCHAR(100),
@@ -54,6 +40,7 @@ CREATE TABLE IF NOT EXISTS pets (
   price DECIMAL(10,2),
   description TEXT
 );
+
 
 CREATE TABLE feedbacks (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -101,16 +88,3 @@ CREATE TABLE IF NOT EXISTS `order_items` (
   KEY `order_id` (`order_id`),
   CONSTRAINT `order_items_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-ALTER TABLE pets ADD seller_id INT NOT NULL;
-
-
-
-
-
-
-
-
-
-
-

@@ -3,7 +3,7 @@ session_start();
 
 // Admin access only
 if (!isset($_SESSION['user_id']) || $_SESSION['user_type'] !== 'admin') {
-    header("Location: login.php");
+    header("Location: admin/");
     exit();
 }
 
@@ -66,10 +66,15 @@ $stats['feedbacks'] = $conn->query("SELECT COUNT(*) as count FROM feedbacks")->f
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - LovPet 🐾</title>
     <link rel="stylesheet" href="admin-dashboard.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
     <div class="dashboard-wrapper">
         <!-- ===== SIDEBAR ===== -->
         <aside class="dashboard-sidebar">

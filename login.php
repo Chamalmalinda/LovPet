@@ -1,31 +1,44 @@
 <?php
 session_start();
+$adminPage = defined('LOVPET_ADMIN');
+$prefix = $adminPage ? '../' : '';
 $error = "";
 
 if (isset($_SESSION['user_id'])) {
   // Already logged in – redirect based on role
   if ($_SESSION['user_type'] === 'admin') {
-    header("Location: admin-dashboard.php");
+    header("Location: {$prefix}admin-dashboard.php");
     exit();
   } else {
-    header("Location: index.php"); // Buyer or Seller → same homepage
+    header("Location: {$prefix}index.php"); // Buyer or Seller → same homepage
     exit();
   }
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $role = $_POST['role'];
+  $role = $adminPage ? 'admin' : ($_POST['role'] ?? '');
+  if (!$adminPage && !in_array($role, ['buyer','seller'], true)) {
+    http_response_code(400);
+    exit('Please choose Buyer or Seller.');
+  }
   $email = $_POST['email'];
   $password = $_POST['password'];
 
-  if ($role === "admin" && $email === "admin@gmail.com" && $password === "admin1234") {
+  $adminEmail = getenv('LOVPET_ADMIN_EMAIL') ?: 'admin@gmail.com';
+  $adminHash = getenv('LOVPET_ADMIN_HASH') ?: '$2y$12$/lZrHkJl8WdoJzyvVET.BOXC3UBxMVLoaroU4VO5H.KJEiDuJy.8m';
+  if ($adminPage && $email === $adminEmail && password_verify($password, $adminHash)) {
+    session_regenerate_id(true);
+    $_SESSION['flash'] = 'Signed in successfully.';
     $_SESSION['user_id'] = 0;
     $_SESSION['fullname'] = "Admin";
     $_SESSION['user_type'] = "admin";
-    header("Location: admin-dashboard.php");
+    header("Location: {$prefix}admin-dashboard.php");
     exit();
   }
 
+  if ($adminPage) {
+    $error = 'Check your admin email and password.';
+  } else {
   $conn = new mysqli("localhost", "root", "", "lovpet_db");
   if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
@@ -40,42 +53,46 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $user = $result->fetch_assoc();
     
     if (password_verify($password, $user['password'])) {
-      $_SESSION['user_id'] = $user['id'];
+      session_regenerate_id(true);
+    $_SESSION['flash'] = 'Signed in successfully.';
+    $_SESSION['user_id'] = $user['id'];
       $_SESSION['fullname'] = $user['fullname'];
       $_SESSION['user_type'] = $user['role'];
 
-      // Admin → dashboard, Buyer/Seller → index.php
-      if ($user['role'] === 'admin') {
-        header("Location: admin-dashboard.php");
-      } else {
-        header("Location: index.php");
-      }
+      header("Location: index.php");
       exit();
     } else {
-      $error = "Invalid password.";
+      $error = "Check your role, email and password.";
     }
   } else {
-    $error = "No account found with that role and email.";
+    $error = "Check your role, email and password.";
   }
 
   $stmt->close();
   $conn->close();
+  }
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <?php if ($adminPage): ?><base href="../"><?php endif ?>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Login - LovPet</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  
+  
   <link rel="stylesheet" href="login.css" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="lucide.js"></script>
+  <link rel="stylesheet" href="lovpet.css">
+  <script defer src="lovpet.js"></script>
 </head>
 <body>
+<?php if (isset($_SESSION['flash'])): ?>
+<div hidden id="lp-flash"><?= htmlspecialchars($_SESSION['flash']) ?></div>
+<?php unset($_SESSION['flash']); endif ?>
 
   <!-- Fixed Home Icon (top-left, always visible) -->
   <a href="index.php" class="back-home" aria-label="Back to Home">
@@ -91,8 +108,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <h1>LovPet</h1>
       </div>
 
-      <h2>Sign In to Your Account</h2>
-      <p class="tagline">Welcome back! Please enter your details</p>
+      <h2><?= $adminPage ? 'Admin sign in' : 'Sign in to your account' ?></h2>
+      <p class="tagline">Enter your email and password to continue.</p>
 
       <?php if (!empty($error)) { ?>
         <div class="alert error">
@@ -101,13 +118,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
       <?php } ?>
 
-      <form class="login-form" method="POST">
+      <form class="login-form" method="POST" action="<?= $adminPage ? 'admin/' : 'login.php' ?>">
+        <?php if (!$adminPage): ?>
         <div class="input-group">
           <label>Role</label>
           <div class="select-wrapper">
             <select name="role" required>
               <option value="">Select your role</option>
-              <option value="admin">Admin</option>
+
               <option value="buyer">Buyer</option>
               <option value="seller">Seller</option>
             </select>
@@ -115,6 +133,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           </div>
         </div>
 
+        <?php endif ?>
         <div class="input-group">
           <label>Email</label>
           <div class="input-wrapper">
@@ -138,25 +157,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </button>
       </form>
 
-      <p class="footer-text">
+      <?php if (!$adminPage): ?><p class="footer-text">
         Don't have an account? <a href="register.php">Create one here</a>
-      </p>
+      </p><?php endif ?>
     </div>
   </main>
 
-  <script>
-    lucide.createIcons();
-
-    const togglePassword = document.getElementById('togglePassword');
-    const passwordField = document.getElementById('password');
-
-    togglePassword.addEventListener('click', () => {
-      const type = passwordField.type === 'password' ? 'text' : 'password';
-      passwordField.type = type;
-      togglePassword.setAttribute('data-lucide', type === 'password' ? 'eye' : 'eye-off');
-      lucide.createIcons();
-    });
-  </script>
 
 </body>
 </html>
